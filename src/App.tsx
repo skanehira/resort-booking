@@ -1,14 +1,28 @@
-import { useTranslation } from "react-i18next";
+import { Routes, Route } from "react-router-dom";
+import { Header } from "./components/layout/Header";
+import { Footer } from "./components/layout/Footer";
+import {
+  SearchPage,
+  RoomListPage,
+  PlanDetailPage,
+  BookingFormPage,
+  BookingCompletePage,
+} from "./pages";
 
 function App() {
-  const { t } = useTranslation();
-
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold text-gray-800 mb-4">{t("app.title")}</h1>
-        <p className="text-lg text-gray-600">{t("app.welcome")}</p>
-      </div>
+    <div className="min-h-screen flex flex-col">
+      <Header transparent />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<SearchPage />} />
+          <Route path="/rooms" element={<RoomListPage />} />
+          <Route path="/rooms/:roomId/plans/:planId" element={<PlanDetailPage />} />
+          <Route path="/booking" element={<BookingFormPage />} />
+          <Route path="/booking/complete" element={<BookingCompletePage />} />
+        </Routes>
+      </main>
+      <Footer />
     </div>
   );
 }

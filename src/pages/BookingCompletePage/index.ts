@@ -1,0 +1,1 @@
+export { BookingCompletePage } from "./BookingCompletePage";
