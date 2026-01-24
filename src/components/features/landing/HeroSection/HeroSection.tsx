@@ -1,9 +1,44 @@
+import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { getAssetPath } from "../../../../utils/path";
+
+// スライダー画像
+const heroImages = [
+  getAssetPath("/images/hero1.webp"),
+  getAssetPath("/images/hero2.jpg"),
+  getAssetPath("/images/hero3.webp"),
+];
 
 export function HeroSection() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+
+  // 次のスライドに移動
+  const goToSlide = useCallback((index: number) => {
+    setCurrentSlide(index);
+  }, []);
+
+  // 自動スライドショー
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [isAutoPlaying]);
+
+  // ドットクリック時は自動再生を一時停止
+  const handleDotClick = (index: number) => {
+    goToSlide(index);
+    setIsAutoPlaying(false);
+    // 10秒後に自動再生を再開
+    setTimeout(() => setIsAutoPlaying(true), 10000);
+  };
 
   const handleReserveClick = () => {
     navigate("/search");
@@ -11,17 +46,20 @@ export function HeroSection() {
 
   return (
     <section className="relative h-screen w-full overflow-hidden">
-      {/* 背景画像 */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=2070')",
-        }}
-      >
-        {/* オーバーレイ */}
-        <div className="absolute inset-0 bg-black/40" />
-      </div>
+      {/* 背景画像スライダー */}
+      {heroImages.map((image, index) => (
+        <div
+          key={image}
+          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ${
+            index === currentSlide ? "opacity-100" : "opacity-0"
+          }`}
+          style={{
+            backgroundImage: `url('${image}')`,
+          }}
+        />
+      ))}
+      {/* オーバーレイ */}
+      <div className="absolute inset-0 bg-black/40" />
 
       {/* コンテンツ */}
       <div className="relative h-full flex flex-col items-center justify-center text-center text-white px-4">
@@ -34,23 +72,12 @@ export function HeroSection() {
           {t("landing.hero.comingSoon")}
         </p>
 
-        {/* 再生ボタン（将来の動画用） */}
-        <button
-          className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-white/60 flex items-center justify-center
-                     hover:border-white hover:bg-white/10 transition-all duration-300 mb-12"
-          aria-label={t("landing.hero.playVideo")}
-        >
-          <svg className="w-6 h-6 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </button>
-
         {/* CTAボタン */}
         <button
           onClick={handleReserveClick}
           className="px-8 py-4 bg-[var(--color-primary)] text-white text-base sm:text-lg tracking-wider
                      hover:bg-[var(--color-primary-dark)] transition-all duration-300
-                     shadow-lg hover:shadow-xl transform hover:scale-105"
+                     shadow-lg hover:shadow-xl transform hover:scale-105 rounded-full"
         >
           {t("landing.hero.reserve")}
         </button>
@@ -58,11 +85,12 @@ export function HeroSection() {
 
       {/* ドットインジケーター */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
-        {[0, 1, 2].map((index) => (
+        {heroImages.map((_, index) => (
           <button
             key={index}
+            onClick={() => handleDotClick(index)}
             className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              index === 0 ? "bg-white" : "bg-white/40 hover:bg-white/60"
+              index === currentSlide ? "bg-white w-6" : "bg-white/40 hover:bg-white/60"
             }`}
             aria-label={`Slide ${index + 1}`}
           />
