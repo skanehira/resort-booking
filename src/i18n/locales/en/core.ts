@@ -5,8 +5,6 @@ export default {
   },
   landing: {
     hero: {
-      comingSoon: "Two New Locations Coming Soon",
-      playVideo: "Play video",
       reserve: "Reserve Now",
     },
     story: {

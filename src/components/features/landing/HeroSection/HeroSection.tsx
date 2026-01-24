@@ -50,9 +50,8 @@ export function HeroSection() {
       {heroImages.map((image, index) => (
         <div
           key={image}
-          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ${
-            index === currentSlide ? "opacity-100" : "opacity-0"
-          }`}
+          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"
+            }`}
           style={{
             backgroundImage: `url('${image}')`,
           }}
@@ -68,9 +67,7 @@ export function HeroSection() {
           ふふ
         </h1>
         <p className="text-lg sm:text-xl tracking-[0.3em] mb-2 opacity-90">FUFU JAPAN</p>
-        <p className="text-sm sm:text-base tracking-wider mb-12 opacity-80">
-          {t("landing.hero.comingSoon")}
-        </p>
+        <p className="text-sm sm:text-base tracking-wider mb-12 opacity-80"></p>
 
         {/* CTAボタン */}
         <button
@@ -89,9 +86,8 @@ export function HeroSection() {
           <button
             key={index}
             onClick={() => handleDotClick(index)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              index === currentSlide ? "bg-white w-6" : "bg-white/40 hover:bg-white/60"
-            }`}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "bg-white w-6" : "bg-white/40 hover:bg-white/60"
+              }`}
             aria-label={`Slide ${index + 1}`}
           />
         ))}

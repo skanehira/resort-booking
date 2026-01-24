@@ -5,8 +5,6 @@ export default {
   },
   landing: {
     hero: {
-      comingSoon: "Two New Locations Coming Soon",
-      playVideo: "動画を再生",
       reserve: "ご予約はこちらから",
     },
     story: {
