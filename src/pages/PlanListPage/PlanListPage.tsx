@@ -5,7 +5,7 @@ import { Container } from "../../components/layout/Container";
 import { Button } from "../../components/ui/Button";
 import { Badge } from "../../components/ui/Badge";
 import { PlanCard } from "../../components/features/plan/PlanCard";
-import { mockRooms, mockPlans } from "../../data/mock";
+import { mockRooms, mockPlans, mockHotels } from "../../data/mock";
 import { getAssetPath } from "../../utils";
 
 export function PlanListPage() {
@@ -21,6 +21,10 @@ export function PlanListPage() {
   // データを取得
   const room = useMemo(() => mockRooms.find((r) => r.id === roomId), [roomId]);
   const plans = useMemo(() => mockPlans.filter((p) => p.roomId === roomId), [roomId]);
+  const hotel = useMemo(
+    () => (room ? mockHotels.find((h) => h.id === room.hotelId) : null),
+    [room],
+  );
 
   // 眺望の翻訳キー
   const viewTypeKey = room
@@ -82,6 +86,7 @@ export function PlanListPage() {
 
             {/* 客室情報 */}
             <div className="flex-1 p-6">
+              {hotel && <p className="text-sm text-[var(--color-text-muted)] mb-1">{hotel.name}</p>}
               <h1 className="font-serif text-2xl text-[var(--color-text-primary)] mb-3">
                 {room.name}
               </h1>

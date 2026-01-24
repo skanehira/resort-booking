@@ -212,6 +212,7 @@ export function PlanDetailPage() {
 
             {/* 客室情報 */}
             <div className="bg-[var(--color-bg-white)] rounded-[var(--radius-lg)] p-6 mb-6">
+              {hotel && <p className="text-sm text-[var(--color-text-muted)] mb-1">{hotel.name}</p>}
               <h2 className="font-serif text-xl text-[var(--color-text-primary)] mb-4">
                 {room.name}
               </h2>

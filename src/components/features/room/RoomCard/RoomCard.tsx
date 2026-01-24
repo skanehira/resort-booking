@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Card, CardImage, CardContent } from "../../../ui/Card";
 import { Badge } from "../../../ui/Badge";
 import { formatPriceNumber, getAssetPath } from "../../../../utils";
+import { mockHotels } from "../../../../data/mock";
 import type { Room, Plan } from "../../../../types";
 
 export interface RoomCardProps {
@@ -27,6 +28,9 @@ export const RoomCard = memo(function RoomCard({
 
   // プライマリ画像を取得
   const primaryImage = room.images.find((img) => img.isPrimary) || room.images[0];
+
+  // ホテル名を取得
+  const hotel = mockHotels.find((h) => h.id === room.hotelId);
 
   // 眺望の翻訳キー
   const viewTypeKey =
@@ -65,7 +69,9 @@ export const RoomCard = memo(function RoomCard({
         </div>
 
         {/* コンテンツ */}
-        <CardContent className="p-5">
+        <CardContent className="p-5 flex flex-col h-full">
+          {/* ホテル名 */}
+          {hotel && <p className="text-xs text-[var(--color-text-muted)] mb-1">{hotel.name}</p>}
           {/* 部屋名 */}
           <h3 className="font-serif text-xl text-[var(--color-text-primary)] mb-2 group-hover:text-[var(--color-primary)] transition-colors">
             {room.name}
@@ -81,14 +87,14 @@ export const RoomCard = memo(function RoomCard({
             <Badge size="sm">{t("rooms.capacity", { count: room.capacity })}</Badge>
           </div>
 
-          {/* 説明文 */}
-          <p className="text-sm text-[var(--color-text-secondary)] line-clamp-2 mb-4">
+          {/* 説明文（flex-1で可変高さ） */}
+          <p className="text-sm text-[var(--color-text-secondary)] line-clamp-2 mb-4 flex-1">
             {room.description}
           </p>
 
-          {/* 価格とCTA */}
-          <div className="flex items-end justify-between">
-            <div>
+          {/* 価格とCTA（常に下端に固定） */}
+          <div className="flex items-center gap-4 mt-auto">
+            <div className="flex-1">
               <span className="text-2xl font-semibold text-[var(--color-primary)]">
                 ¥{formatPriceNumber(lowestPrice)}
               </span>
@@ -96,7 +102,7 @@ export const RoomCard = memo(function RoomCard({
                 〜{t("rooms.perNight")}
               </span>
             </div>
-            <span className="text-sm font-medium text-[var(--color-primary)] group-hover:underline">
+            <span className="text-sm font-medium text-[var(--color-primary)] group-hover:underline flex-shrink-0">
               {t("rooms.viewPlans")} →
             </span>
           </div>
