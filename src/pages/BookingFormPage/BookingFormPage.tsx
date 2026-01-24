@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Container } from "../../components/layout/Container";
 import { Button } from "../../components/ui/Button";
@@ -8,6 +8,7 @@ import { BookingSummary } from "../../components/features/booking/BookingSummary
 import { ContactForm } from "../../components/features/booking/ContactForm";
 import { PaymentForm } from "../../components/features/booking/PaymentForm";
 import { useBooking } from "../../contexts/BookingContext";
+import { mockRooms, mockPlans, mockHotels } from "../../data/mock";
 import { calculateNights } from "../../utils/date";
 import { calculateTotalPrice } from "../../utils/price";
 import type { ContactInfo, PaymentInfo } from "../../types";
@@ -24,7 +25,9 @@ import {
 export function BookingFormPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { booking, setContact, setPayment, setTotalPrice } = useBooking();
+  const [searchParams] = useSearchParams();
+  const { booking, setRoom, setPlan, setHotel, setDates, setContact, setPayment, setTotalPrice } =
+    useBooking();
 
   const [currentStep, setCurrentStep] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -47,6 +50,51 @@ export function BookingFormPage() {
       return () => clearTimeout(timer);
     }
   }, [currentStep]);
+
+  // URLパラメータから予約情報を復元
+  useEffect(() => {
+    const roomId = searchParams.get("roomId");
+    const planId = searchParams.get("planId");
+    const checkIn = searchParams.get("checkIn");
+    const checkOut = searchParams.get("checkOut");
+
+    if (roomId && planId && !booking.room) {
+      const room = mockRooms.find((r) => r.id === roomId);
+      const plan = mockPlans.find((p) => p.id === planId);
+      const hotel = room ? mockHotels.find((h) => h.id === room.hotelId) : null;
+
+      if (room && plan && hotel) {
+        setRoom(room);
+        setPlan(plan);
+        setHotel(hotel);
+        if (checkIn && checkOut) {
+          setDates(checkIn, checkOut);
+        }
+      }
+    }
+  }, [searchParams, booking.room, setRoom, setPlan, setHotel, setDates]);
+
+  // デバッグモード: ?debug=1 で自動入力
+  useEffect(() => {
+    if (searchParams.get("debug") === "1") {
+      setContactData({
+        lastName: "山田",
+        firstName: "太郎",
+        lastNameKana: "ヤマダ",
+        firstNameKana: "タロウ",
+        email: "test@example.com",
+        phone: "09012345678",
+      });
+      setPaymentData({
+        method: "credit",
+        cardNumber: "4111111111111111",
+        cardExpiry: "12/30",
+        cardCvc: "123",
+        cardHolderName: "TARO YAMADA",
+      });
+      setAgreedToTerms(true);
+    }
+  }, [searchParams]);
 
   const steps = ["情報入力", "お支払い", "確認"];
 

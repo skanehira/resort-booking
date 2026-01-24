@@ -74,7 +74,13 @@ export function PlanDetailPage() {
       if (checkInDate && checkOutDate) {
         setDates(checkInDate, checkOutDate);
       }
-      navigate("/booking");
+      // URLパラメータに予約情報を含める（直接アクセス時の復元用）
+      const params = new URLSearchParams();
+      params.set("roomId", room.id);
+      params.set("planId", plan.id);
+      if (checkInDate) params.set("checkIn", checkInDate);
+      if (checkOutDate) params.set("checkOut", checkOutDate);
+      navigate(`/booking?${params.toString()}`);
     }
   };
 
