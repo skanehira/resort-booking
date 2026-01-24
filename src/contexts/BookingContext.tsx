@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 import type {
   BookingState,
   Hotel,
@@ -41,45 +41,45 @@ const BookingContext = createContext<BookingContextType | null>(null);
 export function BookingProvider({ children }: { children: ReactNode }) {
   const [booking, setBooking] = useState<BookingState>(initialBookingState);
 
-  const setHotel = (hotel: Hotel | null) => {
+  const setHotel = useCallback((hotel: Hotel | null) => {
     setBooking((prev) => ({ ...prev, hotel }));
-  };
+  }, []);
 
-  const setRoom = (room: Room | null) => {
+  const setRoom = useCallback((room: Room | null) => {
     setBooking((prev) => ({ ...prev, room }));
-  };
+  }, []);
 
-  const setPlan = (plan: Plan | null) => {
+  const setPlan = useCallback((plan: Plan | null) => {
     setBooking((prev) => ({ ...prev, plan }));
-  };
+  }, []);
 
-  const setDates = (checkInDate: string | null, checkOutDate: string | null) => {
+  const setDates = useCallback((checkInDate: string | null, checkOutDate: string | null) => {
     setBooking((prev) => ({ ...prev, checkInDate, checkOutDate }));
-  };
+  }, []);
 
-  const setGuests = (guests: GuestCount) => {
+  const setGuests = useCallback((guests: GuestCount) => {
     setBooking((prev) => ({ ...prev, guests }));
-  };
+  }, []);
 
-  const setContact = (contact: ContactInfo | null) => {
+  const setContact = useCallback((contact: ContactInfo | null) => {
     setBooking((prev) => ({ ...prev, contact }));
-  };
+  }, []);
 
-  const setPayment = (payment: PaymentInfo | null) => {
+  const setPayment = useCallback((payment: PaymentInfo | null) => {
     setBooking((prev) => ({ ...prev, payment }));
-  };
+  }, []);
 
-  const setCouponCode = (couponCode: string | null) => {
+  const setCouponCode = useCallback((couponCode: string | null) => {
     setBooking((prev) => ({ ...prev, couponCode }));
-  };
+  }, []);
 
-  const setTotalPrice = (totalPrice: number) => {
+  const setTotalPrice = useCallback((totalPrice: number) => {
     setBooking((prev) => ({ ...prev, totalPrice }));
-  };
+  }, []);
 
-  const resetBooking = () => {
+  const resetBooking = useCallback(() => {
     setBooking(initialBookingState);
-  };
+  }, []);
 
   return (
     <BookingContext.Provider

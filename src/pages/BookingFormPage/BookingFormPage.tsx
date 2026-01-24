@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Container } from "../../components/layout/Container";
@@ -53,7 +53,7 @@ export function BookingFormPage() {
   }, [booking.plan, nights, booking.guests]);
 
   // 連絡先バリデーション
-  const validateContact = (): boolean => {
+  const validateContact = useCallback((): boolean => {
     const errors: Partial<Record<keyof ContactInfo, string>> = {};
 
     if (!isRequired(contactData.lastName)) {
@@ -85,10 +85,10 @@ export function BookingFormPage() {
 
     setContactErrors(errors);
     return Object.keys(errors).length === 0;
-  };
+  }, [contactData, t]);
 
   // 支払いバリデーション
-  const validatePayment = (): boolean => {
+  const validatePayment = useCallback((): boolean => {
     const errors: Partial<Record<keyof PaymentInfo, string>> = {};
 
     if (paymentData.method === "credit") {
@@ -114,10 +114,10 @@ export function BookingFormPage() {
 
     setPaymentErrors(errors);
     return Object.keys(errors).length === 0;
-  };
+  }, [paymentData, t]);
 
   // 次へ
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (currentStep === 0) {
       if (validateContact()) {
         setCurrentStep(1);
@@ -127,17 +127,17 @@ export function BookingFormPage() {
         setCurrentStep(2);
       }
     }
-  };
+  }, [currentStep, validateContact, validatePayment]);
 
   // 戻る
-  const handleBack = () => {
+  const handleBack = useCallback(() => {
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
     }
-  };
+  }, [currentStep]);
 
   // 予約確定
-  const handleConfirm = () => {
+  const handleConfirm = useCallback(() => {
     if (!agreedToTerms) {
       alert("利用規約に同意してください");
       return;
@@ -147,7 +147,16 @@ export function BookingFormPage() {
     setPayment(paymentData as PaymentInfo);
     setTotalPrice(totalPrice);
     navigate("/booking/complete");
-  };
+  }, [
+    agreedToTerms,
+    contactData,
+    paymentData,
+    totalPrice,
+    setContact,
+    setPayment,
+    setTotalPrice,
+    navigate,
+  ]);
 
   // 予約データがない場合
   if (!booking.hotel || !booking.room || !booking.plan) {

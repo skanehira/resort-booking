@@ -1,9 +1,14 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Container } from "../../components/layout/Container";
 import { SearchForm } from "../../components/features/search/SearchForm";
+import { QuickFilters } from "../../components/features/search/QuickFilters";
+import { FilterModal } from "../../components/features/search/FilterModal";
+import { getAssetPath } from "../../utils";
 
 export function SearchPage() {
   const { t } = useTranslation();
+  const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[var(--color-bg-base)]">
@@ -12,11 +17,10 @@ export function SearchPage() {
         {/* Background Image with Overlay */}
         <div className="absolute inset-0">
           <img
-            src="/images/hero.jpg"
+            src={getAssetPath("images/hero.jpg")}
             alt=""
             className="w-full h-full object-cover"
             onError={(e) => {
-              // フォールバック: 画像がない場合はグラデーションを表示
               e.currentTarget.style.display = "none";
             }}
           />
@@ -34,15 +38,18 @@ export function SearchPage() {
 
       {/* Search Section */}
       <section className="relative -mt-20 pb-16">
-        <Container size="md">
-          <div className="bg-[var(--color-bg-white)] rounded-[var(--radius-xl)] shadow-[var(--shadow-xl)] p-6 sm:p-8 md:p-10">
-            <div className="text-center mb-8">
+        <Container size="lg">
+          <div className="bg-[var(--color-bg-white)] rounded-[var(--radius-xl)] shadow-[var(--shadow-xl)] p-6 sm:p-8">
+            <div className="text-center mb-6">
               <h2 className="font-serif text-2xl text-[var(--color-text-primary)] mb-2">
                 {t("search.title")}
               </h2>
               <p className="text-[var(--color-text-muted)]">{t("search.subtitle")}</p>
             </div>
             <SearchForm />
+            <div className="mt-4">
+              <QuickFilters onOpenModal={() => setIsFilterModalOpen(true)} />
+            </div>
           </div>
         </Container>
       </section>
@@ -69,6 +76,9 @@ export function SearchPage() {
           </div>
         </Container>
       </section>
+
+      {/* Filter Modal */}
+      <FilterModal isOpen={isFilterModalOpen} onClose={() => setIsFilterModalOpen(false)} />
     </div>
   );
 }

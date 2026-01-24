@@ -1,8 +1,9 @@
+import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Card, CardImage, CardContent } from "../../../ui/Card";
 import { Badge } from "../../../ui/Badge";
-import { formatPriceNumber } from "../../../../utils/price";
+import { formatPriceNumber, getAssetPath } from "../../../../utils";
 import type { Room, Plan } from "../../../../types";
 
 export interface RoomCardProps {
@@ -12,7 +13,12 @@ export interface RoomCardProps {
   checkOutDate: string | null;
 }
 
-export function RoomCard({ room, plans, checkInDate, checkOutDate }: RoomCardProps) {
+export const RoomCard = memo(function RoomCard({
+  room,
+  plans,
+  checkInDate,
+  checkOutDate,
+}: RoomCardProps) {
   const { t } = useTranslation();
 
   // 最安値を計算
@@ -35,7 +41,7 @@ export function RoomCard({ room, plans, checkInDate, checkOutDate }: RoomCardPro
         {/* 画像 */}
         <div className="relative overflow-hidden">
           <CardImage
-            src={primaryImage?.url || "/images/rooms/placeholder.jpg"}
+            src={getAssetPath(primaryImage?.url || "/images/rooms/placeholder.jpg")}
             alt={primaryImage?.alt || room.name}
             aspectRatio="wide"
             className="transition-transform duration-500 group-hover:scale-105"
@@ -98,4 +104,4 @@ export function RoomCard({ room, plans, checkInDate, checkOutDate }: RoomCardPro
       </Link>
     </Card>
   );
-}
+});

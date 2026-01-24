@@ -1,5 +1,13 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import type { SearchFilters, GuestCount, ExperienceType, RoomType, ViewType } from "../types";
+import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
+import type {
+  SearchFilters,
+  GuestCount,
+  RoomType,
+  ViewType,
+  MealFilterType,
+  AmenityType,
+  FacilityType,
+} from "../types";
 import { addDays, formatDate } from "../utils/date";
 
 interface SearchContextType {
@@ -8,11 +16,12 @@ interface SearchContextType {
   setCheckInDate: (date: string | null) => void;
   setCheckOutDate: (date: string | null) => void;
   setGuests: (guests: GuestCount) => void;
-  toggleExperience: (experience: ExperienceType) => void;
   setPriceRange: (min: number | null, max: number | null) => void;
   toggleRoomType: (roomType: RoomType) => void;
-  setHasPrivateOnsen: (value: boolean | null) => void;
   toggleViewType: (viewType: ViewType) => void;
+  toggleMealType: (mealType: MealFilterType) => void;
+  toggleAmenity: (amenity: AmenityType) => void;
+  toggleFacility: (facility: FacilityType) => void;
   resetFilters: () => void;
 }
 
@@ -32,11 +41,12 @@ const getInitialFilters = (): SearchFilters => {
     checkInDate: formatDate(checkIn),
     checkOutDate: formatDate(checkOut),
     guests: defaultGuests,
-    experiences: [],
     priceRange: { min: null, max: null },
     roomTypes: [],
-    hasPrivateOnsen: null,
     viewTypes: [],
+    mealTypes: [],
+    amenities: [],
+    facilities: [],
   };
 };
 
@@ -45,11 +55,11 @@ const SearchContext = createContext<SearchContextType | null>(null);
 export function SearchProvider({ children }: { children: ReactNode }) {
   const [filters, setFilters] = useState<SearchFilters>(getInitialFilters);
 
-  const setHotelId = (hotelId: string | null) => {
+  const setHotelId = useCallback((hotelId: string | null) => {
     setFilters((prev) => ({ ...prev, hotelId }));
-  };
+  }, []);
 
-  const setCheckInDate = (date: string | null) => {
+  const setCheckInDate = useCallback((date: string | null) => {
     setFilters((prev) => {
       // チェックイン日が変更された場合、チェックアウト日も調整
       if (date && prev.checkOutDate && date >= prev.checkOutDate) {
@@ -58,54 +68,68 @@ export function SearchProvider({ children }: { children: ReactNode }) {
       }
       return { ...prev, checkInDate: date };
     });
-  };
+  }, []);
 
-  const setCheckOutDate = (date: string | null) => {
+  const setCheckOutDate = useCallback((date: string | null) => {
     setFilters((prev) => ({ ...prev, checkOutDate: date }));
-  };
+  }, []);
 
-  const setGuests = (guests: GuestCount) => {
+  const setGuests = useCallback((guests: GuestCount) => {
     setFilters((prev) => ({ ...prev, guests }));
-  };
+  }, []);
 
-  const toggleExperience = (experience: ExperienceType) => {
-    setFilters((prev) => ({
-      ...prev,
-      experiences: prev.experiences.includes(experience)
-        ? prev.experiences.filter((e) => e !== experience)
-        : [...prev.experiences, experience],
-    }));
-  };
-
-  const setPriceRange = (min: number | null, max: number | null) => {
+  const setPriceRange = useCallback((min: number | null, max: number | null) => {
     setFilters((prev) => ({ ...prev, priceRange: { min, max } }));
-  };
+  }, []);
 
-  const toggleRoomType = (roomType: RoomType) => {
+  const toggleRoomType = useCallback((roomType: RoomType) => {
     setFilters((prev) => ({
       ...prev,
       roomTypes: prev.roomTypes.includes(roomType)
         ? prev.roomTypes.filter((r) => r !== roomType)
         : [...prev.roomTypes, roomType],
     }));
-  };
+  }, []);
 
-  const setHasPrivateOnsen = (value: boolean | null) => {
-    setFilters((prev) => ({ ...prev, hasPrivateOnsen: value }));
-  };
-
-  const toggleViewType = (viewType: ViewType) => {
+  const toggleViewType = useCallback((viewType: ViewType) => {
     setFilters((prev) => ({
       ...prev,
       viewTypes: prev.viewTypes.includes(viewType)
         ? prev.viewTypes.filter((v) => v !== viewType)
         : [...prev.viewTypes, viewType],
     }));
-  };
+  }, []);
 
-  const resetFilters = () => {
+  const toggleMealType = useCallback((mealType: MealFilterType) => {
+    setFilters((prev) => ({
+      ...prev,
+      mealTypes: prev.mealTypes.includes(mealType)
+        ? prev.mealTypes.filter((m) => m !== mealType)
+        : [...prev.mealTypes, mealType],
+    }));
+  }, []);
+
+  const toggleAmenity = useCallback((amenity: AmenityType) => {
+    setFilters((prev) => ({
+      ...prev,
+      amenities: prev.amenities.includes(amenity)
+        ? prev.amenities.filter((a) => a !== amenity)
+        : [...prev.amenities, amenity],
+    }));
+  }, []);
+
+  const toggleFacility = useCallback((facility: FacilityType) => {
+    setFilters((prev) => ({
+      ...prev,
+      facilities: prev.facilities.includes(facility)
+        ? prev.facilities.filter((f) => f !== facility)
+        : [...prev.facilities, facility],
+    }));
+  }, []);
+
+  const resetFilters = useCallback(() => {
     setFilters(getInitialFilters());
-  };
+  }, []);
 
   return (
     <SearchContext.Provider
@@ -115,11 +139,12 @@ export function SearchProvider({ children }: { children: ReactNode }) {
         setCheckInDate,
         setCheckOutDate,
         setGuests,
-        toggleExperience,
         setPriceRange,
         toggleRoomType,
-        setHasPrivateOnsen,
         toggleViewType,
+        toggleMealType,
+        toggleAmenity,
+        toggleFacility,
         resetFilters,
       }}
     >

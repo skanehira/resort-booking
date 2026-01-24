@@ -1,7 +1,9 @@
 import { Routes, Route } from "react-router-dom";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
+import { ScrollToTop } from "./components/ScrollToTop";
 import {
+  LandingPage,
   SearchPage,
   RoomListPage,
   PlanDetailPage,
@@ -12,10 +14,12 @@ import {
 function App() {
   return (
     <div className="min-h-screen flex flex-col">
+      <ScrollToTop />
       <Header transparent />
       <main className="flex-1">
         <Routes>
-          <Route path="/" element={<SearchPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/rooms" element={<RoomListPage />} />
           <Route path="/rooms/:roomId/plans/:planId" element={<PlanDetailPage />} />
           <Route path="/booking" element={<BookingFormPage />} />

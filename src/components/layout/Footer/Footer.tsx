@@ -22,7 +22,10 @@ export function Footer() {
             <h3 className="text-sm font-medium mb-4">{t("footer.links")}</h3>
             <ul className="space-y-3">
               <li>
-                <Link to="/" className="text-sm text-white/70 hover:text-white transition-colors">
+                <Link
+                  to="/search"
+                  className="text-sm text-white/70 hover:text-white transition-colors"
+                >
                   {t("footer.search")}
                 </Link>
               </li>

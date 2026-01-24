@@ -42,7 +42,7 @@ export function Header({ transparent = false }: HeaderProps) {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
             <Link
-              to="/"
+              to="/search"
               className={`text-sm font-medium ${textColor} hover:opacity-70 transition-opacity`}
             >
               {t("header.search")}
@@ -122,7 +122,7 @@ export function Header({ transparent = false }: HeaderProps) {
             {/* メニューリンク */}
             <div className="flex flex-col items-center gap-8">
               <Link
-                to="/"
+                to="/search"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="text-xl text-white/80 hover:text-[var(--color-primary-light)] transition-colors tracking-wide"
               >

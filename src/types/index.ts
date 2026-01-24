@@ -45,7 +45,14 @@ export interface Room {
   viewType: ViewType;
 }
 
-export type ViewType = "ocean" | "mountain" | "garden" | "forest" | "river";
+export type ViewType = "ocean" | "mountain" | "garden" | "forest" | "river" | "fuji";
+
+// =====================================
+// Search Filters (New)
+// =====================================
+export type MealFilterType = "breakfast-dinner" | "breakfast-only" | "no-meal";
+export type AmenityType = "private-onsen" | "non-smoking" | "barrier-free";
+export type FacilityType = "onsen" | "spa" | "private-dining";
 
 // =====================================
 // Plan
@@ -141,21 +148,29 @@ export interface BookingConfirmation {
 // =====================================
 // Search
 // =====================================
-export type ExperienceType = "cuisine" | "view" | "onsen" | "activity" | "relaxation";
-
 export interface SearchFilters {
   hotelId: string | null;
   checkInDate: string | null;
   checkOutDate: string | null;
   guests: GuestCount;
-  experiences: ExperienceType[];
   priceRange: {
     min: number | null;
     max: number | null;
   };
   roomTypes: RoomType[];
-  hasPrivateOnsen: boolean | null;
   viewTypes: ViewType[];
+  mealTypes: MealFilterType[];
+  amenities: AmenityType[];
+  facilities: FacilityType[];
+}
+
+// クイックフィルターの型
+export type QuickFilterCategory = "meal" | "amenity" | "view" | "facility";
+
+export interface QuickFilterOption {
+  key: string;
+  category: QuickFilterCategory;
+  labelKey: string;
 }
 
 export interface SearchResult {

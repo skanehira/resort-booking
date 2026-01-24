@@ -1,9 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Container } from "../../components/layout/Container";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/Tabs";
 import { RoomList } from "../../components/features/room/RoomList";
-import { PlanList } from "../../components/features/plan/PlanList";
 import { useSearch } from "../../contexts/SearchContext";
 import { mockRooms, mockPlans, mockHotels } from "../../data/mock";
 import { formatDateJa, calculateNights } from "../../utils/date";
@@ -24,9 +22,9 @@ export function RoomListPage() {
       plans = plans.filter((plan) => roomIds.has(plan.roomId));
     }
 
-    // 客室露天風呂でフィルター
-    if (filters.hasPrivateOnsen !== null) {
-      rooms = rooms.filter((room) => room.hasPrivateOnsen === filters.hasPrivateOnsen);
+    // 客室露天風呂でフィルター（amenitiesにprivate-onsenが含まれる場合）
+    if (filters.amenities.includes("private-onsen")) {
+      rooms = rooms.filter((room) => room.hasPrivateOnsen);
       const roomIds = new Set(rooms.map((r) => r.id));
       plans = plans.filter((plan) => roomIds.has(plan.roomId));
     }
@@ -107,30 +105,12 @@ export function RoomListPage() {
 
       {/* メインコンテンツ */}
       <Container className="py-8">
-        <Tabs defaultValue="rooms" className="w-full">
-          <TabsList className="mb-6 max-w-md">
-            <TabsTrigger value="rooms">客室から探す ({filteredData.rooms.length})</TabsTrigger>
-            <TabsTrigger value="plans">プランから探す ({filteredData.plans.length})</TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="rooms" className="mt-6">
-            <RoomList
-              rooms={filteredData.rooms}
-              plans={filteredData.plans}
-              checkInDate={filters.checkInDate}
-              checkOutDate={filters.checkOutDate}
-            />
-          </TabsContent>
-
-          <TabsContent value="plans" className="mt-6">
-            <PlanList
-              plans={filteredData.plans}
-              rooms={filteredData.rooms}
-              checkInDate={filters.checkInDate}
-              checkOutDate={filters.checkOutDate}
-            />
-          </TabsContent>
-        </Tabs>
+        <RoomList
+          rooms={filteredData.rooms}
+          plans={filteredData.plans}
+          checkInDate={filters.checkInDate}
+          checkOutDate={filters.checkOutDate}
+        />
       </Container>
     </div>
   );

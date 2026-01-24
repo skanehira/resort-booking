@@ -1,9 +1,10 @@
+import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "../../../ui/Card";
 import { Badge } from "../../../ui/Badge";
 import { Button } from "../../../ui/Button";
-import { formatPriceNumber } from "../../../../utils/price";
+import { formatPriceNumber, getAssetPath } from "../../../../utils";
 import type { Plan, Room } from "../../../../types";
 
 export interface PlanCardProps {
@@ -13,7 +14,12 @@ export interface PlanCardProps {
   checkOutDate: string | null;
 }
 
-export function PlanCard({ plan, room, checkInDate, checkOutDate }: PlanCardProps) {
+export const PlanCard = memo(function PlanCard({
+  plan,
+  room,
+  checkInDate,
+  checkOutDate,
+}: PlanCardProps) {
   const { t } = useTranslation();
 
   // 食事タイプの翻訳
@@ -36,7 +42,7 @@ export function PlanCard({ plan, room, checkInDate, checkOutDate }: PlanCardProp
         {primaryImage && (
           <div className="md:w-1/3 aspect-video md:aspect-auto">
             <img
-              src={primaryImage.url}
+              src={getAssetPath(primaryImage.url)}
               alt={primaryImage.alt}
               className="w-full h-full object-cover"
             />
@@ -125,4 +131,4 @@ export function PlanCard({ plan, room, checkInDate, checkOutDate }: PlanCardProp
       </div>
     </Card>
   );
-}
+});

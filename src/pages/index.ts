@@ -1,3 +1,4 @@
+export { LandingPage } from "./LandingPage";
 export { SearchPage } from "./SearchPage";
 export { RoomListPage } from "./RoomListPage";
 export { PlanDetailPage } from "./PlanDetailPage";

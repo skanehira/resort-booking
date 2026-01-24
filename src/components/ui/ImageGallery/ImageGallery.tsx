@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { RoomImage } from "../../../types";
+import { getAssetPath } from "../../../utils";
 
 export interface ImageGalleryProps {
   images: RoomImage[];
@@ -25,7 +26,11 @@ export function ImageGallery({ images, className = "" }: ImageGalleryProps) {
     <div className={className}>
       {/* メイン画像 */}
       <div className="relative aspect-video overflow-hidden rounded-[var(--radius-lg)] mb-4">
-        <img src={activeImage.url} alt={activeImage.alt} className="w-full h-full object-cover" />
+        <img
+          src={getAssetPath(activeImage.url)}
+          alt={activeImage.alt}
+          className="w-full h-full object-cover"
+        />
 
         {/* 前へ/次へボタン */}
         {images.length > 1 && (
@@ -91,7 +96,11 @@ export function ImageGallery({ images, className = "" }: ImageGalleryProps) {
                   : "opacity-60 hover:opacity-100"
               }`}
             >
-              <img src={image.url} alt={image.alt} className="w-full h-full object-cover" />
+              <img
+                src={getAssetPath(image.url)}
+                alt={image.alt}
+                className="w-full h-full object-cover"
+              />
             </button>
           ))}
         </div>
