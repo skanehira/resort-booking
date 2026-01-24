@@ -1,12 +1,23 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigationType } from "react-router-dom";
 
 export function ScrollToTop() {
   const { pathname } = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    // POP = 戻る/進む → ブラウザのスクロール復元に任せる
+    if (navigationType === "POP") {
+      return;
+    }
+
+    // PUSH/REPLACE = 新しいページに進む → トップにスクロール
+    document.documentElement.style.scrollBehavior = "auto";
+    requestAnimationFrame(() => {
+      document.documentElement.scrollTop = 0;
+      document.documentElement.style.scrollBehavior = "";
+    });
+  }, [pathname, navigationType]);
 
   return null;
 }
