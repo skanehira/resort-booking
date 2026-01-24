@@ -13,13 +13,13 @@ export function Stepper({ steps, currentStep, className = "" }: StepperProps) {
           <div className="flex flex-col items-center">
             <div
               className={`
-                w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors
+                w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all duration-300
                 ${
                   index < currentStep
-                    ? "bg-[var(--color-primary)] text-white"
+                    ? "bg-[var(--color-primary)] text-white scale-100"
                     : index === currentStep
-                      ? "bg-[var(--color-primary)] text-white ring-4 ring-[var(--color-primary)]/20"
-                      : "bg-[var(--color-bg-cream)] text-[var(--color-text-muted)]"
+                      ? "bg-[var(--color-primary)] text-white ring-4 ring-[var(--color-primary)]/20 scale-110"
+                      : "bg-[var(--color-bg-cream)] text-[var(--color-text-muted)] scale-100"
                 }
               `}
             >
@@ -37,9 +37,9 @@ export function Stepper({ steps, currentStep, className = "" }: StepperProps) {
               )}
             </div>
             <span
-              className={`mt-2 text-xs ${
+              className={`mt-2 text-xs transition-colors duration-300 ${
                 index <= currentStep
-                  ? "text-[var(--color-text-primary)]"
+                  ? "text-[var(--color-text-primary)] font-medium"
                   : "text-[var(--color-text-muted)]"
               }`}
             >
@@ -47,13 +47,15 @@ export function Stepper({ steps, currentStep, className = "" }: StepperProps) {
             </span>
           </div>
 
-          {/* コネクター */}
+          {/* コネクター（進捗バーアニメーション付き） */}
           {index < steps.length - 1 && (
-            <div
-              className={`w-12 sm:w-20 h-0.5 mx-2 ${
-                index < currentStep ? "bg-[var(--color-primary)]" : "bg-[var(--color-border)]"
-              }`}
-            />
+            <div className="relative w-12 sm:w-20 h-0.5 mx-2 bg-[var(--color-border)]">
+              <div
+                className={`absolute inset-0 bg-[var(--color-primary)] transition-transform duration-300 origin-left ${
+                  index < currentStep ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
+            </div>
           )}
         </div>
       ))}

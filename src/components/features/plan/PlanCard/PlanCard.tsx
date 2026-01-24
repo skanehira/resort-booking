@@ -146,8 +146,8 @@ export const PlanCard = memo(function PlanCard({
           </div>
 
           {/* 価格とCTA */}
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex items-center gap-4">
+            <div className="flex-1">
               <span className="text-2xl font-semibold text-[var(--color-primary)]">
                 ¥{formatPriceNumber(plan.basePrice)}
               </span>
@@ -155,7 +155,7 @@ export const PlanCard = memo(function PlanCard({
                 〜{t("rooms.perNight")}
               </span>
             </div>
-            <Link to={linkUrl}>
+            <Link to={linkUrl} className="flex-shrink-0">
               <Button size="md">{t("plan.viewDetails")}</Button>
             </Link>
           </div>

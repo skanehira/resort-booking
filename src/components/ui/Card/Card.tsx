@@ -27,7 +27,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
   ) => {
     const baseStyles = "rounded-[var(--radius-lg)] overflow-hidden";
     const hoverStyles = hover
-      ? "transition-all duration-[var(--transition-normal)] hover:shadow-[var(--shadow-xl)] hover:-translate-y-1 cursor-pointer"
+      ? "card-hover transition-all duration-300 ease-out hover:shadow-[var(--shadow-xl)] hover:-translate-y-2 cursor-pointer"
       : "";
 
     return (
@@ -64,7 +64,11 @@ export const CardImage = forwardRef<HTMLDivElement, CardImageProps>(
         className={`relative overflow-hidden ${aspectRatioStyles[aspectRatio]} ${className}`}
         {...props}
       >
-        <img src={src} alt={alt} className="absolute inset-0 w-full h-full object-cover" />
+        <img
+          src={src}
+          alt={alt}
+          className="absolute inset-0 w-full h-full object-cover card-image-zoom"
+        />
       </div>
     );
   },
