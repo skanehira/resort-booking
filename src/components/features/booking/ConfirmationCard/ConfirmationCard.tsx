@@ -30,22 +30,28 @@ export function ConfirmationCard({ booking, bookingId }: ConfirmationCardProps) 
       {/* 施設・部屋・プラン */}
       <div className="space-y-4 pb-6 border-b border-[var(--color-border)]">
         <div>
-          <p className="text-sm text-[var(--color-text-muted)] mb-1">施設</p>
-          <p className="text-[var(--color-text-primary)] font-medium">{hotel.name}</p>
+          <p className="text-sm text-[var(--color-text-muted)] mb-1">{t("booking.facility")}</p>
+          <p className="text-[var(--color-text-primary)] font-medium">
+            {i18n.language === "en" ? hotel.nameEn : hotel.name}
+          </p>
         </div>
         <div>
-          <p className="text-sm text-[var(--color-text-muted)] mb-1">客室</p>
-          <p className="text-[var(--color-text-primary)]">{room.name}</p>
+          <p className="text-sm text-[var(--color-text-muted)] mb-1">{t("booking.room")}</p>
+          <p className="text-[var(--color-text-primary)]">
+            {i18n.language === "en" ? room.nameEn : room.name}
+          </p>
         </div>
         <div>
-          <p className="text-sm text-[var(--color-text-muted)] mb-1">プラン</p>
-          <p className="text-[var(--color-text-primary)]">{plan.name}</p>
+          <p className="text-sm text-[var(--color-text-muted)] mb-1">{t("booking.plan")}</p>
+          <p className="text-[var(--color-text-primary)]">
+            {i18n.language === "en" ? plan.nameEn : plan.name}
+          </p>
         </div>
       </div>
 
       {/* 日程 */}
       <div className="py-6 border-b border-[var(--color-border)]">
-        <p className="text-sm text-[var(--color-text-muted)] mb-1">ご宿泊日</p>
+        <p className="text-sm text-[var(--color-text-muted)] mb-1">{t("booking.stayDates")}</p>
         {checkInDate && checkOutDate && (
           <>
             <p className="text-[var(--color-text-primary)]">
@@ -64,8 +70,10 @@ export function ConfirmationCard({ booking, bookingId }: ConfirmationCardProps) 
       <div className="py-6 border-b border-[var(--color-border)]">
         <p className="text-sm text-[var(--color-text-muted)] mb-1">{t("search.guests")}</p>
         <p className="text-[var(--color-text-primary)]">
-          {t("search.adults")} {guests.adults}名
-          {guests.children > 0 && ` / ${t("search.children")} ${guests.children}名`}
+          {t("search.adults")} {guests.adults}
+          {t("booking.guestSuffix")}
+          {guests.children > 0 &&
+            ` / ${t("search.children")} ${guests.children}${t("booking.guestSuffix")}`}
         </p>
       </div>
 

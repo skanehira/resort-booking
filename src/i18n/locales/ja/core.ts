@@ -26,6 +26,10 @@ export default {
     openMenu: "メニューを開く",
     closeMenu: "メニューを閉じる",
   },
+  nav: {
+    top: "トップ",
+    rooms: "客室一覧",
+  },
   footer: {
     description:
       "日本各地の自然豊かな地に佇む、全室スイートのラグジュアリーリゾート「ふふ」。心に残る特別な滞在をお約束いたします。",
@@ -96,6 +100,7 @@ export default {
     fromPrice: "{{price}}円〜",
     perNight: "/泊",
     viewPlans: "プランを見る",
+    amenities: "アメニティ・設備",
   },
   planList: {
     title: "プラン一覧",
@@ -103,6 +108,9 @@ export default {
     roomNotFound: "客室が見つかりません",
     backToRooms: "客室一覧に戻る",
     noPlans: "現在利用可能なプランがありません",
+  },
+  planDetail: {
+    planNotFound: "プランが見つかりません",
   },
   plan: {
     title: "プラン詳細",
@@ -145,6 +153,25 @@ export default {
     applyCoupon: "適用",
     confirm: "予約を確定する",
     agreeTerms: "利用規約に同意する",
+    steps: {
+      input: "情報入力",
+      payment: "お支払い",
+      confirm: "確認",
+    },
+    confirmTitle: "予約内容の確認",
+    schedule: "日程",
+    facility: "施設",
+    room: "客室",
+    plan: "プラン",
+    stayDates: "ご宿泊日",
+    guestSuffix: "名",
+    phoneHelper: "ハイフンなしで入力してください",
+    requestsPlaceholder: "アレルギーや記念日など、ご要望がございましたらお知らせください",
+    demoPaymentWarning: "※ デモサイトのため、実際の決済は行われません",
+    onsitePaymentInfo: "現地でのお支払いとなります。クレジットカード、現金をご利用いただけます。",
+    noBookingInfo: "予約情報がありません",
+    backToRooms: "客室一覧に戻る",
+    agreeTermsAlert: "利用規約に同意してください",
   },
   complete: {
     title: "ご予約ありがとうございます",
@@ -155,6 +182,12 @@ export default {
     memberBenefits: "会員限定の特典をご用意しております",
     registerNow: "今すぐ会員登録",
     backToTop: "トップに戻る",
+    noBookingInfo: "予約情報がありません",
+    demoDisclaimer: "※ デモサイトのため、実際の登録は行われません",
+    memberBenefit1: "会員限定プランへのアクセス",
+    memberBenefit2: "ポイント還元（宿泊料金の5%）",
+    memberBenefit3: "お誕生日特典",
+    memberBenefit4: "予約履歴の管理",
   },
   common: {
     loading: "読み込み中...",
@@ -176,5 +209,6 @@ export default {
     cardNumber: "正しいカード番号を入力してください",
     cardExpiry: "正しい有効期限を入力してください",
     cardCvc: "正しいセキュリティコードを入力してください",
+    katakana: "カタカナで入力してください",
   },
 } as const;

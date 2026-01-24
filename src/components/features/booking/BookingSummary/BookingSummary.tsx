@@ -26,14 +26,20 @@ export function BookingSummary({ booking }: BookingSummaryProps) {
 
       {/* 施設・部屋・プラン */}
       <div className="space-y-3 pb-4 border-b border-[var(--color-border)]">
-        <p className="text-[var(--color-text-primary)] font-medium">{hotel.name}</p>
-        <p className="text-sm text-[var(--color-text-secondary)]">{room.name}</p>
-        <p className="text-sm text-[var(--color-text-secondary)]">{plan.name}</p>
+        <p className="text-[var(--color-text-primary)] font-medium">
+          {i18n.language === "en" ? hotel.nameEn : hotel.name}
+        </p>
+        <p className="text-sm text-[var(--color-text-secondary)]">
+          {i18n.language === "en" ? room.nameEn : room.name}
+        </p>
+        <p className="text-sm text-[var(--color-text-secondary)]">
+          {i18n.language === "en" ? plan.nameEn : plan.name}
+        </p>
       </div>
 
       {/* 日程 */}
       <div className="py-4 border-b border-[var(--color-border)]">
-        <p className="text-sm text-[var(--color-text-muted)] mb-1">日程</p>
+        <p className="text-sm text-[var(--color-text-muted)] mb-1">{t("booking.schedule")}</p>
         {checkInDate && checkOutDate && (
           <>
             <p className="text-[var(--color-text-primary)]">
@@ -52,9 +58,12 @@ export function BookingSummary({ booking }: BookingSummaryProps) {
       <div className="py-4 border-b border-[var(--color-border)]">
         <p className="text-sm text-[var(--color-text-muted)] mb-1">{t("search.guests")}</p>
         <p className="text-[var(--color-text-primary)]">
-          {t("search.adults")} {guests.adults}名
-          {guests.children > 0 && ` / ${t("search.children")} ${guests.children}名`}
-          {guests.infants > 0 && ` / ${t("search.infants")} ${guests.infants}名`}
+          {t("search.adults")} {guests.adults}
+          {t("booking.guestSuffix")}
+          {guests.children > 0 &&
+            ` / ${t("search.children")} ${guests.children}${t("booking.guestSuffix")}`}
+          {guests.infants > 0 &&
+            ` / ${t("search.infants")} ${guests.infants}${t("booking.guestSuffix")}`}
         </p>
       </div>
 

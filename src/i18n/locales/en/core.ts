@@ -26,6 +26,10 @@ export default {
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
+  nav: {
+    top: "Home",
+    rooms: "Rooms",
+  },
   footer: {
     description:
       "Fufu is an all-suite luxury resort located in Japan's most beautiful natural settings. We promise you an unforgettable stay.",
@@ -96,6 +100,7 @@ export default {
     fromPrice: "From ¥{{price}}",
     perNight: "/night",
     viewPlans: "View Plans",
+    amenities: "Amenities",
   },
   planList: {
     title: "Available Plans",
@@ -103,6 +108,9 @@ export default {
     roomNotFound: "Room not found",
     backToRooms: "Back to Rooms",
     noPlans: "No plans available at this time",
+  },
+  planDetail: {
+    planNotFound: "Plan not found",
   },
   plan: {
     title: "Plan Details",
@@ -145,6 +153,26 @@ export default {
     applyCoupon: "Apply",
     confirm: "Confirm Reservation",
     agreeTerms: "I agree to the terms of service",
+    steps: {
+      input: "Contact Info",
+      payment: "Payment",
+      confirm: "Confirmation",
+    },
+    confirmTitle: "Confirm Booking Details",
+    schedule: "Dates",
+    facility: "Property",
+    room: "Room",
+    plan: "Plan",
+    stayDates: "Stay Dates",
+    guestSuffix: "",
+    phoneHelper: "Enter without hyphens",
+    requestsPlaceholder:
+      "Please let us know any special requests such as allergies or anniversaries",
+    demoPaymentWarning: "* Demo site - no actual payment will be processed",
+    onsitePaymentInfo: "Pay on-site with credit card or cash.",
+    noBookingInfo: "No booking information",
+    backToRooms: "Back to Rooms",
+    agreeTermsAlert: "Please agree to the terms of service",
   },
   complete: {
     title: "Thank You for Your Reservation",
@@ -155,6 +183,12 @@ export default {
     memberBenefits: "Exclusive member benefits await you",
     registerNow: "Register Now",
     backToTop: "Back to Home",
+    noBookingInfo: "No booking information",
+    demoDisclaimer: "* Demo site - registration will not be processed",
+    memberBenefit1: "Access to member-only plans",
+    memberBenefit2: "Points rewards (5% of room charge)",
+    memberBenefit3: "Birthday benefits",
+    memberBenefit4: "Manage booking history",
   },
   common: {
     loading: "Loading...",
@@ -176,5 +210,6 @@ export default {
     cardNumber: "Please enter a valid card number",
     cardExpiry: "Please enter a valid expiry date",
     cardCvc: "Please enter a valid CVC",
+    katakana: "Please enter in Katakana",
   },
 } as const;

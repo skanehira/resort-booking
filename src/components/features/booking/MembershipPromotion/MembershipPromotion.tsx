@@ -23,7 +23,7 @@ export function MembershipPromotion() {
                 />
               </svg>
             </span>
-            <span className="text-sm">会員限定プランへのアクセス</span>
+            <span className="text-sm">{t("complete.memberBenefit1")}</span>
           </li>
           <li className="flex items-center gap-3">
             <span className="flex-shrink-0 w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
@@ -36,7 +36,7 @@ export function MembershipPromotion() {
                 />
               </svg>
             </span>
-            <span className="text-sm">ポイント還元（宿泊料金の5%）</span>
+            <span className="text-sm">{t("complete.memberBenefit2")}</span>
           </li>
           <li className="flex items-center gap-3">
             <span className="flex-shrink-0 w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
@@ -49,7 +49,7 @@ export function MembershipPromotion() {
                 />
               </svg>
             </span>
-            <span className="text-sm">お誕生日特典</span>
+            <span className="text-sm">{t("complete.memberBenefit3")}</span>
           </li>
           <li className="flex items-center gap-3">
             <span className="flex-shrink-0 w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
@@ -62,7 +62,7 @@ export function MembershipPromotion() {
                 />
               </svg>
             </span>
-            <span className="text-sm">予約履歴の管理</span>
+            <span className="text-sm">{t("complete.memberBenefit4")}</span>
           </li>
         </ul>
 
@@ -74,7 +74,7 @@ export function MembershipPromotion() {
           {t("complete.registerNow")}
         </Button>
 
-        <p className="text-xs text-white/60 mt-4">※ デモサイトのため、実際の登録は行われません</p>
+        <p className="text-xs text-white/60 mt-4">{t("complete.demoDisclaimer")}</p>
       </div>
     </div>
   );

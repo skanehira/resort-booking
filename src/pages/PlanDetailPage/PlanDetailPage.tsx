@@ -101,9 +101,9 @@ export function PlanDetailPage() {
       <div className="pt-20 min-h-screen flex items-center justify-center bg-[var(--color-bg-base)]">
         <div className="text-center">
           <h1 className="font-serif text-2xl text-[var(--color-text-primary)] mb-4">
-            プランが見つかりません
+            {t("planDetail.planNotFound")}
           </h1>
-          <Button onClick={() => navigate("/rooms")}>客室一覧に戻る</Button>
+          <Button onClick={() => navigate("/rooms")}>{t("planList.backToRooms")}</Button>
         </div>
       </div>
     );
@@ -116,17 +116,19 @@ export function PlanDetailPage() {
         <Container className="py-4">
           <nav className="text-sm text-[var(--color-text-muted)]">
             <button onClick={() => navigate("/")} className="hover:text-[var(--color-primary)]">
-              トップ
+              {t("nav.top")}
             </button>
             <span className="mx-2">/</span>
             <button
               onClick={() => navigate("/rooms")}
               className="hover:text-[var(--color-primary)]"
             >
-              客室一覧
+              {t("nav.rooms")}
             </button>
             <span className="mx-2">/</span>
-            <span className="text-[var(--color-text-primary)]">{plan.name}</span>
+            <span className="text-[var(--color-text-primary)]">
+              {i18n.language === "en" ? plan.nameEn : plan.name}
+            </span>
           </nav>
         </Container>
       </section>
@@ -154,12 +156,12 @@ export function PlanDetailPage() {
 
               {/* プラン名 */}
               <h1 className="font-serif text-2xl sm:text-3xl text-[var(--color-text-primary)] mb-4">
-                {plan.name}
+                {i18n.language === "en" ? plan.nameEn : plan.name}
               </h1>
 
               {/* 説明文 */}
               <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                {plan.description}
+                {i18n.language === "en" ? plan.descriptionEn : plan.description}
               </p>
 
               {/* チェックイン・アウト */}
@@ -198,7 +200,7 @@ export function PlanDetailPage() {
                         </svg>
                         <div>
                           <p className="font-medium text-[var(--color-text-primary)]">
-                            {benefit.title}
+                            {i18n.language === "en" ? benefit.titleEn : benefit.title}
                             {benefit.isOfficialExclusive && (
                               <span className="ml-2 text-xs text-[var(--color-warning)]">
                                 {t("plan.officialExclusive")}
@@ -206,7 +208,7 @@ export function PlanDetailPage() {
                             )}
                           </p>
                           <p className="text-sm text-[var(--color-text-secondary)]">
-                            {benefit.description}
+                            {i18n.language === "en" ? benefit.descriptionEn : benefit.description}
                           </p>
                         </div>
                       </li>
@@ -218,9 +220,13 @@ export function PlanDetailPage() {
 
             {/* 客室情報 */}
             <div className="bg-[var(--color-bg-white)] rounded-[var(--radius-lg)] p-6 mb-6">
-              {hotel && <p className="text-sm text-[var(--color-text-muted)] mb-1">{hotel.name}</p>}
+              {hotel && (
+                <p className="text-sm text-[var(--color-text-muted)] mb-1">
+                  {i18n.language === "en" ? hotel.nameEn : hotel.name}
+                </p>
+              )}
               <h2 className="font-serif text-xl text-[var(--color-text-primary)] mb-4">
-                {room.name}
+                {i18n.language === "en" ? room.nameEn : room.name}
               </h2>
 
               {/* 特徴タグ */}
@@ -239,12 +245,14 @@ export function PlanDetailPage() {
               </div>
 
               {/* 説明文 */}
-              <p className="text-sm text-[var(--color-text-secondary)] mb-6">{room.description}</p>
+              <p className="text-sm text-[var(--color-text-secondary)] mb-6">
+                {i18n.language === "en" ? room.descriptionEn : room.description}
+              </p>
 
               {/* アメニティ */}
               <Accordion type="multiple" defaultValue={["amenities", "cancellation"]}>
                 <AccordionItem value="amenities">
-                  <AccordionTrigger value="amenities">アメニティ・設備</AccordionTrigger>
+                  <AccordionTrigger value="amenities">{t("rooms.amenities")}</AccordionTrigger>
                   <AccordionContent value="amenities">
                     <AmenityList amenities={room.amenities} />
                   </AccordionContent>
@@ -254,7 +262,9 @@ export function PlanDetailPage() {
                     {t("plan.cancellationPolicy")}
                   </AccordionTrigger>
                   <AccordionContent value="cancellation">
-                    <p className="text-sm">{plan.cancellationPolicy}</p>
+                    <p className="text-sm">
+                      {i18n.language === "en" ? plan.cancellationPolicyEn : plan.cancellationPolicy}
+                    </p>
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -269,7 +279,11 @@ export function PlanDetailPage() {
               </h2>
 
               {/* 施設名 */}
-              {hotel && <p className="text-sm text-[var(--color-text-muted)] mb-2">{hotel.name}</p>}
+              {hotel && (
+                <p className="text-sm text-[var(--color-text-muted)] mb-2">
+                  {i18n.language === "en" ? hotel.nameEn : hotel.name}
+                </p>
+              )}
 
               {/* 日程 */}
               {checkInDate && checkOutDate && (
@@ -288,9 +302,10 @@ export function PlanDetailPage() {
               {/* 人数 */}
               <div className="border-t border-[var(--color-border)] py-4">
                 <p className="text-sm text-[var(--color-text-secondary)]">
-                  {t("search.adults")} {booking.guests.adults}名
+                  {t("search.adults")} {booking.guests.adults}
+                  {t("booking.guestSuffix")}
                   {booking.guests.children > 0 &&
-                    ` / ${t("search.children")} ${booking.guests.children}名`}
+                    ` / ${t("search.children")} ${booking.guests.children}${t("booking.guestSuffix")}`}
                 </p>
               </div>
 

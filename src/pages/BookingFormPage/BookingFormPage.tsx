@@ -31,8 +31,21 @@ export function BookingFormPage() {
 
   const [currentStep, setCurrentStep] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [contactData, setContactData] = useState<Partial<ContactInfo>>({});
-  const [paymentData, setPaymentData] = useState<Partial<PaymentInfo>>({ method: "credit" });
+  const [contactData, setContactData] = useState<Partial<ContactInfo>>({
+    lastName: "山田",
+    firstName: "太郎",
+    lastNameKana: "ヤマダ",
+    firstNameKana: "タロウ",
+    email: "test@example.com",
+    phone: "09012345678",
+  });
+  const [paymentData, setPaymentData] = useState<Partial<PaymentInfo>>({
+    method: "credit",
+    cardNumber: "4111111111111111",
+    cardExpiry: "12/30",
+    cardCvc: "123",
+    cardHolderName: "TARO YAMADA",
+  });
   const [contactErrors, setContactErrors] = useState<Partial<Record<keyof ContactInfo, string>>>(
     {},
   );
@@ -42,10 +55,11 @@ export function BookingFormPage() {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const stepContentRef = useRef<HTMLDivElement>(null);
 
-  // ステップ変更時のアニメーション
+  // ステップ変更時のアニメーションとスクロール
   useEffect(() => {
     if (stepContentRef.current) {
       setIsAnimating(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       const timer = setTimeout(() => setIsAnimating(false), 300);
       return () => clearTimeout(timer);
     }
@@ -74,29 +88,7 @@ export function BookingFormPage() {
     }
   }, [searchParams, booking.room, setRoom, setPlan, setHotel, setDates]);
 
-  // デバッグモード: ?debug=1 で自動入力
-  useEffect(() => {
-    if (searchParams.get("debug") === "1") {
-      setContactData({
-        lastName: "山田",
-        firstName: "太郎",
-        lastNameKana: "ヤマダ",
-        firstNameKana: "タロウ",
-        email: "test@example.com",
-        phone: "09012345678",
-      });
-      setPaymentData({
-        method: "credit",
-        cardNumber: "4111111111111111",
-        cardExpiry: "12/30",
-        cardCvc: "123",
-        cardHolderName: "TARO YAMADA",
-      });
-      setAgreedToTerms(true);
-    }
-  }, [searchParams]);
-
-  const steps = ["情報入力", "お支払い", "確認"];
+  const steps = [t("booking.steps.input"), t("booking.steps.payment"), t("booking.steps.confirm")];
 
   // 合計金額を計算
   const nights = useMemo(() => {
@@ -124,12 +116,12 @@ export function BookingFormPage() {
     if (!isRequired(contactData.lastNameKana)) {
       errors.lastNameKana = t("validation.required");
     } else if (!isKatakana(contactData.lastNameKana || "")) {
-      errors.lastNameKana = "カタカナで入力してください";
+      errors.lastNameKana = t("validation.katakana");
     }
     if (!isRequired(contactData.firstNameKana)) {
       errors.firstNameKana = t("validation.required");
     } else if (!isKatakana(contactData.firstNameKana || "")) {
-      errors.firstNameKana = "カタカナで入力してください";
+      errors.firstNameKana = t("validation.katakana");
     }
     if (!isRequired(contactData.email)) {
       errors.email = t("validation.required");
@@ -198,7 +190,7 @@ export function BookingFormPage() {
   // 予約確定
   const handleConfirm = useCallback(() => {
     if (!agreedToTerms) {
-      alert("利用規約に同意してください");
+      alert(t("booking.agreeTermsAlert"));
       return;
     }
 
@@ -223,9 +215,9 @@ export function BookingFormPage() {
       <div className="pt-20 min-h-screen flex items-center justify-center bg-[var(--color-bg-base)]">
         <div className="text-center">
           <h1 className="font-serif text-2xl text-[var(--color-text-primary)] mb-4">
-            予約情報がありません
+            {t("booking.noBookingInfo")}
           </h1>
-          <Button onClick={() => navigate("/rooms")}>客室一覧に戻る</Button>
+          <Button onClick={() => navigate("/rooms")}>{t("booking.backToRooms")}</Button>
         </div>
       </div>
     );
@@ -273,7 +265,7 @@ export function BookingFormPage() {
                 {currentStep === 2 && (
                   <div className="space-y-6">
                     <h2 className="font-medium text-lg text-[var(--color-text-primary)]">
-                      予約内容の確認
+                      {t("booking.confirmTitle")}
                     </h2>
 
                     {/* 連絡先確認 */}

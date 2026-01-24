@@ -87,7 +87,7 @@ export function PaymentForm({ payment, onChange, errors = {} }: PaymentFormProps
           />
 
           <p className="text-xs text-[var(--color-text-muted)]">
-            ※ デモサイトのため、実際の決済は行われません
+            {t("booking.demoPaymentWarning")}
           </p>
         </div>
       )}
@@ -95,7 +95,7 @@ export function PaymentForm({ payment, onChange, errors = {} }: PaymentFormProps
       {payment.method === "onsite" && (
         <div className="p-4 bg-[var(--color-bg-cream)] rounded-[var(--radius-md)]">
           <p className="text-sm text-[var(--color-text-secondary)]">
-            現地でのお支払いとなります。クレジットカード、現金をご利用いただけます。
+            {t("booking.onsitePaymentInfo")}
           </p>
         </div>
       )}

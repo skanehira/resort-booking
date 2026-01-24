@@ -73,9 +73,9 @@ export function BookingCompletePage() {
       <div className="pt-20 min-h-screen flex items-center justify-center bg-[var(--color-bg-base)]">
         <div className="text-center">
           <h1 className="font-serif text-2xl text-[var(--color-text-primary)] mb-4">
-            予約情報がありません
+            {t("complete.noBookingInfo")}
           </h1>
-          <Button onClick={() => navigate("/")}>トップに戻る</Button>
+          <Button onClick={() => navigate("/")}>{t("complete.backToTop")}</Button>
         </div>
       </div>
     );

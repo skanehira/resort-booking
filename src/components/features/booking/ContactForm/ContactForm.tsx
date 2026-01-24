@@ -75,7 +75,7 @@ export function ContactForm({ contact, onChange, errors = {} }: ContactFormProps
         onChange={(e) => handleChange("phone", e.target.value)}
         error={errors.phone}
         placeholder="09012345678"
-        helperText="ハイフンなしで入力してください"
+        helperText={t("booking.phoneHelper")}
       />
 
       {/* 住所（任意） */}
@@ -108,7 +108,7 @@ export function ContactForm({ contact, onChange, errors = {} }: ContactFormProps
           onChange={(e) => handleChange("requests", e.target.value)}
           className="w-full px-4 py-3 text-base bg-[var(--color-bg-white)] border border-[var(--color-border)] rounded-[var(--radius-md)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent resize-none"
           rows={3}
-          placeholder="アレルギーや記念日など、ご要望がございましたらお知らせください"
+          placeholder={t("booking.requestsPlaceholder")}
         />
       </div>
     </div>

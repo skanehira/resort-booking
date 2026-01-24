@@ -20,7 +20,14 @@ export const RoomCard = memo(function RoomCard({
   checkInDate,
   checkOutDate,
 }: RoomCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  // 言語に応じた部屋名・説明文
+  const roomName = i18n.language === "en" ? room.nameEn : room.name;
+  const roomDescription = i18n.language === "en" ? room.descriptionEn : room.description;
+
+  // 公式限定プランがあるか
+  const isOfficialExclusive = plans.some((p) => p.isOfficialExclusive);
 
   // 最安値を計算
   const lowestPrice =
@@ -37,7 +44,14 @@ export const RoomCard = memo(function RoomCard({
     `rooms.view${room.viewType.charAt(0).toUpperCase() + room.viewType.slice(1)}` as const;
 
   return (
-    <Card hover className="group overflow-hidden">
+    <Card
+      hover
+      className={`group overflow-hidden ${
+        isOfficialExclusive
+          ? "ring-2 ring-[#c9a96e]/40 bg-gradient-to-br from-[#faf9f6] to-[#f5f0e8]"
+          : ""
+      }`}
+    >
       <Link
         to={`/rooms/${room.id}/plans${checkInDate && checkOutDate ? `?checkIn=${checkInDate}&checkOut=${checkOutDate}` : ""}`}
         className="block"
@@ -50,20 +64,23 @@ export const RoomCard = memo(function RoomCard({
             aspectRatio="wide"
             className="transition-transform duration-500 group-hover:scale-105"
           />
-          {/* オーバーレイ情報 */}
-          <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-            {room.hasPrivateOnsen && (
-              <Badge variant="primary" size="md">
-                {t("rooms.privateOnsen")}
-              </Badge>
-            )}
-          </div>
-          {/* 公式限定バッジ */}
-          {plans.some((p) => p.isOfficialExclusive) && (
-            <div className="absolute top-4 right-4">
-              <Badge variant="warning" size="md">
+          {/* 公式限定バッジ（高級感デザイン） */}
+          {isOfficialExclusive && (
+            <div className="absolute top-4 left-4">
+              <span
+                className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-full
+                           bg-gradient-to-r from-[#2d2419] to-[#3d3225] text-[#e8d5b5]
+                           border border-[#c9a96e]/30 shadow-md"
+              >
+                <svg
+                  className="w-3 h-3 mr-1.5 text-[#c9a96e]"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
                 {t("plan.officialExclusive")}
-              </Badge>
+              </span>
             </div>
           )}
         </div>
@@ -71,10 +88,14 @@ export const RoomCard = memo(function RoomCard({
         {/* コンテンツ */}
         <CardContent className="p-5 flex flex-col h-full">
           {/* ホテル名 */}
-          {hotel && <p className="text-xs text-[var(--color-text-muted)] mb-1">{hotel.name}</p>}
+          {hotel && (
+            <p className="text-xs text-[var(--color-text-muted)] mb-1">
+              {i18n.language === "en" ? hotel.nameEn : hotel.name}
+            </p>
+          )}
           {/* 部屋名 */}
           <h3 className="font-serif text-xl text-[var(--color-text-primary)] mb-2 group-hover:text-[var(--color-primary)] transition-colors">
-            {room.name}
+            {roomName}
           </h3>
 
           {/* 特徴タグ */}
@@ -85,11 +106,12 @@ export const RoomCard = memo(function RoomCard({
               {t("rooms.sqm")}
             </Badge>
             <Badge size="sm">{t("rooms.capacity", { count: room.capacity })}</Badge>
+            {room.hasPrivateOnsen && <Badge size="sm">{t("rooms.privateOnsen")}</Badge>}
           </div>
 
           {/* 説明文（flex-1で可変高さ） */}
           <p className="text-sm text-[var(--color-text-secondary)] line-clamp-2 mb-4 flex-1">
-            {room.description}
+            {roomDescription}
           </p>
 
           {/* 価格とCTA（常に下端に固定） */}

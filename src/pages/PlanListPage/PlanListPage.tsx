@@ -9,7 +9,7 @@ import { mockRooms, mockPlans, mockHotels } from "../../data/mock";
 import { getAssetPath } from "../../utils";
 
 export function PlanListPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { roomId } = useParams<{ roomId: string }>();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -54,17 +54,19 @@ export function PlanListPage() {
         <Container className="py-4">
           <nav className="text-sm text-[var(--color-text-muted)]">
             <button onClick={() => navigate("/")} className="hover:text-[var(--color-primary)]">
-              トップ
+              {t("nav.top")}
             </button>
             <span className="mx-2">/</span>
             <button
               onClick={() => navigate("/rooms")}
               className="hover:text-[var(--color-primary)]"
             >
-              客室一覧
+              {t("nav.rooms")}
             </button>
             <span className="mx-2">/</span>
-            <span className="text-[var(--color-text-primary)]">{room.name}</span>
+            <span className="text-[var(--color-text-primary)]">
+              {i18n.language === "en" ? room.nameEn : room.name}
+            </span>
           </nav>
         </Container>
       </section>
@@ -88,7 +90,7 @@ export function PlanListPage() {
             <div className="flex-1 p-6">
               {hotel && <p className="text-sm text-[var(--color-text-muted)] mb-1">{hotel.name}</p>}
               <h1 className="font-serif text-2xl text-[var(--color-text-primary)] mb-3">
-                {room.name}
+                {i18n.language === "en" ? room.nameEn : room.name}
               </h1>
 
               {/* 特徴タグ */}
@@ -107,7 +109,9 @@ export function PlanListPage() {
               </div>
 
               {/* 説明文 */}
-              <p className="text-sm text-[var(--color-text-secondary)]">{room.description}</p>
+              <p className="text-sm text-[var(--color-text-secondary)]">
+                {i18n.language === "en" ? room.descriptionEn : room.description}
+              </p>
             </div>
           </div>
         </div>

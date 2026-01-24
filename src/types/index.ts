@@ -25,6 +25,7 @@ export interface RoomImage {
 export interface Amenity {
   id: string;
   name: string;
+  nameEn: string;
   icon?: string;
 }
 
@@ -38,6 +39,7 @@ export interface Room {
   capacity: number;
   pricePerNight: number;
   description: string;
+  descriptionEn: string;
   amenities: Amenity[];
   images: RoomImage[];
   features: string[];
@@ -63,7 +65,9 @@ export type PlanType = "official-exclusive" | "official-benefits" | "standard";
 export interface Benefit {
   id: string;
   title: string;
+  titleEn: string;
   description: string;
+  descriptionEn: string;
   isOfficialExclusive: boolean;
 }
 
@@ -80,6 +84,7 @@ export interface Plan {
   name: string;
   nameEn: string;
   description: string;
+  descriptionEn: string;
   mealType: MealType;
   planType: PlanType;
   checkInTime: string;
@@ -90,6 +95,7 @@ export interface Plan {
   availability: Availability[];
   images: RoomImage[];
   cancellationPolicy: string;
+  cancellationPolicyEn: string;
 }
 
 // =====================================

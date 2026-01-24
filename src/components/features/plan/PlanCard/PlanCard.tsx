@@ -20,7 +20,11 @@ export const PlanCard = memo(function PlanCard({
   checkInDate,
   checkOutDate,
 }: PlanCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  // 言語に応じたプラン名・説明文
+  const planName = i18n.language === "en" ? plan.nameEn : plan.name;
+  const planDescription = i18n.language === "en" ? plan.descriptionEn : plan.description;
 
   // 食事タイプの翻訳
   const mealTypeLabels: Record<string, string> = {
@@ -91,11 +95,11 @@ export const PlanCard = memo(function PlanCard({
           </div>
 
           {/* プラン名 */}
-          <h4 className="font-medium text-lg text-[var(--color-text-primary)] mb-2">{plan.name}</h4>
+          <h4 className="font-medium text-lg text-[var(--color-text-primary)] mb-2">{planName}</h4>
 
           {/* 説明文 */}
           <p className="text-sm text-[var(--color-text-secondary)] line-clamp-2 mb-3">
-            {plan.description}
+            {planDescription}
           </p>
 
           {/* 特典 */}
@@ -127,7 +131,7 @@ export const PlanCard = memo(function PlanCard({
                           d="M5 13l4 4L19 7"
                         />
                       </svg>
-                      {benefit.title}
+                      {i18n.language === "en" ? benefit.titleEn : benefit.title}
                     </li>
                   ))}
                 </ul>
@@ -145,18 +149,20 @@ export const PlanCard = memo(function PlanCard({
             </span>
           </div>
 
-          {/* 価格とCTA */}
-          <div className="flex items-center gap-4">
-            <div className="flex-1">
-              <span className="text-2xl font-semibold text-[var(--color-primary)]">
+          {/* 価格とCTA（モバイル: 縦並び・ボタン全幅、デスクトップ: 横並び） */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-auto pt-3 border-t border-[var(--color-border-light)]">
+            <div className="flex-1 min-w-0">
+              <span className="text-xl sm:text-2xl font-semibold text-[var(--color-primary)]">
                 ¥{formatPriceNumber(plan.basePrice)}
               </span>
-              <span className="text-sm text-[var(--color-text-muted)]">
+              <span className="text-xs sm:text-sm text-[var(--color-text-muted)]">
                 〜{t("rooms.perNight")}
               </span>
             </div>
-            <Link to={linkUrl} className="flex-shrink-0">
-              <Button size="md">{t("plan.viewDetails")}</Button>
+            <Link to={linkUrl} className="w-full sm:w-auto">
+              <Button size="md" className="w-full sm:w-auto whitespace-nowrap">
+                {t("plan.viewDetails")}
+              </Button>
             </Link>
           </div>
         </CardContent>

@@ -13,12 +13,14 @@ export const mockRooms: Room[] = [
     pricePerNight: 120000,
     description:
       "全面ガラス張りの開放的な空間から、富士山の絶景を独り占め。客室露天風呂からも雄大な富士を望めます。",
+    descriptionEn:
+      "Enjoy the spectacular view of Mt. Fuji from the open, floor-to-ceiling glass space. The private open-air bath also offers a majestic view of Mt. Fuji.",
     amenities: [
-      { id: "wifi", name: "無料Wi-Fi" },
-      { id: "minibar", name: "ミニバー" },
-      { id: "safe", name: "金庫" },
-      { id: "tv", name: "大型テレビ" },
-      { id: "aircon", name: "エアコン" },
+      { id: "wifi", name: "無料Wi-Fi", nameEn: "Free Wi-Fi" },
+      { id: "minibar", name: "ミニバー", nameEn: "Mini Bar" },
+      { id: "safe", name: "金庫", nameEn: "Safe" },
+      { id: "tv", name: "大型テレビ", nameEn: "Large TV" },
+      { id: "aircon", name: "エアコン", nameEn: "Air Conditioning" },
     ],
     images: [
       {
@@ -45,13 +47,15 @@ export const mockRooms: Room[] = [
     pricePerNight: 180000,
     description:
       "奈良の森に溶け込む独立型ヴィラ。プライベートガーデンと露天風呂付きの贅沢な空間で、究極のプライバシーを。",
+    descriptionEn:
+      "A standalone villa nestled in the Nara forest. Experience ultimate privacy in this luxurious space with a private garden and open-air bath.",
     amenities: [
-      { id: "wifi", name: "無料Wi-Fi" },
-      { id: "minibar", name: "ミニバー" },
-      { id: "safe", name: "金庫" },
-      { id: "tv", name: "大型テレビ" },
-      { id: "aircon", name: "エアコン" },
-      { id: "kitchen", name: "簡易キッチン" },
+      { id: "wifi", name: "無料Wi-Fi", nameEn: "Free Wi-Fi" },
+      { id: "minibar", name: "ミニバー", nameEn: "Mini Bar" },
+      { id: "safe", name: "金庫", nameEn: "Safe" },
+      { id: "tv", name: "大型テレビ", nameEn: "Large TV" },
+      { id: "aircon", name: "エアコン", nameEn: "Air Conditioning" },
+      { id: "kitchen", name: "簡易キッチン", nameEn: "Kitchenette" },
     ],
     images: [
       { url: "/images/rooms/nara-forest-1.jpg", alt: "フォレストヴィラ 外観", isPrimary: true },
@@ -73,12 +77,14 @@ export const mockRooms: Room[] = [
     pricePerNight: 85000,
     description:
       "日本庭園を望む和洋室。畳の香りと木の温もりに包まれた空間で、心落ち着くひとときを。",
+    descriptionEn:
+      "A Japanese-Western room overlooking the Japanese garden. Find tranquility in a space enveloped by the scent of tatami and the warmth of wood.",
     amenities: [
-      { id: "wifi", name: "無料Wi-Fi" },
-      { id: "minibar", name: "ミニバー" },
-      { id: "safe", name: "金庫" },
-      { id: "tv", name: "大型テレビ" },
-      { id: "aircon", name: "エアコン" },
+      { id: "wifi", name: "無料Wi-Fi", nameEn: "Free Wi-Fi" },
+      { id: "minibar", name: "ミニバー", nameEn: "Mini Bar" },
+      { id: "safe", name: "金庫", nameEn: "Safe" },
+      { id: "tv", name: "大型テレビ", nameEn: "Large TV" },
+      { id: "aircon", name: "エアコン", nameEn: "Air Conditioning" },
     ],
     images: [
       { url: "/images/rooms/nara-garden-1.jpg", alt: "ガーデンスイート 和室", isPrimary: true },
@@ -100,12 +106,14 @@ export const mockRooms: Room[] = [
     pricePerNight: 110000,
     description:
       "潮風と木々のゆらぎが感じられる居心地のいいお部屋。全室に天然温泉の露天風呂を完備し、自然と調和した癒しの空間をお楽しみください。",
+    descriptionEn:
+      "A cozy room where you can feel the sea breeze and the sway of trees. Each room features a natural hot spring open-air bath, offering a healing space in harmony with nature.",
     amenities: [
-      { id: "wifi", name: "無料Wi-Fi" },
-      { id: "safe", name: "金庫" },
-      { id: "tv", name: "大型テレビ" },
-      { id: "aircon", name: "エアコン" },
-      { id: "organic", name: "オーガニックアメニティ" },
+      { id: "wifi", name: "無料Wi-Fi", nameEn: "Free Wi-Fi" },
+      { id: "safe", name: "金庫", nameEn: "Safe" },
+      { id: "tv", name: "大型テレビ", nameEn: "Large TV" },
+      { id: "aircon", name: "エアコン", nameEn: "Air Conditioning" },
+      { id: "organic", name: "オーガニックアメニティ", nameEn: "Organic Amenities" },
     ],
     images: [
       {
@@ -130,12 +138,14 @@ export const mockRooms: Room[] = [
     pricePerNight: 130000,
     description:
       "広々としたお部屋で、ゆったりとした時間をお過ごしいただけます。全室に天然温泉の露天風呂を設置し、潮風と木々の景観をお楽しみください。",
+    descriptionEn:
+      "Spend leisurely time in a spacious room. Each room is equipped with a natural hot spring open-air bath. Enjoy the scenery of sea breeze and trees.",
     amenities: [
-      { id: "wifi", name: "無料Wi-Fi" },
-      { id: "safe", name: "金庫" },
-      { id: "tv", name: "大型テレビ" },
-      { id: "aircon", name: "エアコン" },
-      { id: "organic", name: "オーガニックアメニティ" },
+      { id: "wifi", name: "無料Wi-Fi", nameEn: "Free Wi-Fi" },
+      { id: "safe", name: "金庫", nameEn: "Safe" },
+      { id: "tv", name: "大型テレビ", nameEn: "Large TV" },
+      { id: "aircon", name: "エアコン", nameEn: "Air Conditioning" },
+      { id: "organic", name: "オーガニックアメニティ", nameEn: "Organic Amenities" },
     ],
     images: [
       {
@@ -160,13 +170,15 @@ export const mockRooms: Room[] = [
     pricePerNight: 160000,
     description:
       "最上級の広さと設備を誇るスイートルーム。天然温泉の露天風呂に加え、スチームサウナを完備。潮風と自然環境を存分にお楽しみいただけます。",
+    descriptionEn:
+      "A suite room boasting the finest space and facilities. In addition to a natural hot spring open-air bath, it features a steam sauna. Fully enjoy the sea breeze and natural environment.",
     amenities: [
-      { id: "wifi", name: "無料Wi-Fi" },
-      { id: "safe", name: "金庫" },
-      { id: "tv", name: "大型テレビ" },
-      { id: "aircon", name: "エアコン" },
-      { id: "organic", name: "オーガニックアメニティ" },
-      { id: "sauna", name: "スチームサウナ" },
+      { id: "wifi", name: "無料Wi-Fi", nameEn: "Free Wi-Fi" },
+      { id: "safe", name: "金庫", nameEn: "Safe" },
+      { id: "tv", name: "大型テレビ", nameEn: "Large TV" },
+      { id: "aircon", name: "エアコン", nameEn: "Air Conditioning" },
+      { id: "organic", name: "オーガニックアメニティ", nameEn: "Organic Amenities" },
+      { id: "sauna", name: "スチームサウナ", nameEn: "Steam Sauna" },
     ],
     images: [
       {
