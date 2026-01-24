@@ -115,77 +115,6 @@ export const mockPlans: Plan[] = [
   },
 
   // =====================================
-  // ふふ 河口湖 - レイクスイート
-  // =====================================
-  {
-    id: "kawaguchiko-lake-kaiseki",
-    roomId: "kawaguchiko-lake-suite",
-    name: "湖畔で味わう創作会席",
-    nameEn: "Creative Kaiseki by the Lake",
-    description:
-      "河口湖の四季を映した創作会席料理。地元ワイナリーのワインを食前酒としてお楽しみいただけます。",
-    mealType: "both",
-    planType: "standard",
-    checkInTime: "15:00",
-    checkOutTime: "11:00",
-    basePrice: 110000,
-    isOfficialExclusive: false,
-    benefits: [
-      {
-        id: "aperitif",
-        title: "食前酒サービス",
-        description: "地元ワイナリーのワインを食前酒として",
-        isOfficialExclusive: false,
-      },
-    ],
-    availability: generateAvailability(110000),
-    images: [{ url: "/images/plans/lake-kaiseki-1.jpg", alt: "創作会席", isPrimary: true }],
-    cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
-  },
-  {
-    id: "kawaguchiko-lake-benefits",
-    roomId: "kawaguchiko-lake-suite",
-    name: "レイクビュー特典プラン",
-    nameEn: "Lake View Benefits Plan",
-    description:
-      "河口湖を一望する客室と、地元食材を使った夕朝食付きプラン。ウェルカムドリンク特典付き。",
-    mealType: "both",
-    planType: "official-benefits",
-    checkInTime: "15:00",
-    checkOutTime: "11:00",
-    basePrice: 100000,
-    isOfficialExclusive: false,
-    benefits: [
-      {
-        id: "welcome-drink",
-        title: "ウェルカムドリンク",
-        description: "到着時にドリンクサービス",
-        isOfficialExclusive: false,
-      },
-    ],
-    availability: generateAvailability(100000),
-    images: [{ url: "/images/plans/lake-kaiseki-1.jpg", alt: "創作会席", isPrimary: true }],
-    cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
-  },
-  {
-    id: "kawaguchiko-lake-standard",
-    roomId: "kawaguchiko-lake-suite",
-    name: "シンプルステイ",
-    nameEn: "Simple Stay",
-    description: "朝食付きのシンプルなプラン。夕食は河口湖周辺のレストランをお楽しみください。",
-    mealType: "breakfast",
-    planType: "standard",
-    checkInTime: "15:00",
-    checkOutTime: "11:00",
-    basePrice: 90000,
-    isOfficialExclusive: false,
-    benefits: [],
-    availability: generateAvailability(90000),
-    images: [{ url: "/images/plans/breakfast-1.jpg", alt: "朝食", isPrimary: true }],
-    cancellationPolicy: "3日前まで無料、前日50%、当日は100%のキャンセル料が発生します。",
-  },
-
-  // =====================================
   // ふふ 奈良 - フォレストヴィラ
   // =====================================
   {
@@ -354,20 +283,66 @@ export const mockPlans: Plan[] = [
   },
 
   // =====================================
-  // ふふ 熱海 - オーシャンスイート
+  // ふふ 熱海 - スタイリッシュスイート
   // =====================================
   {
-    id: "atami-ocean-premium",
-    roomId: "atami-ocean-suite",
-    name: "【公式限定】海の幸プレミアム会席",
+    id: "atami-stylish-kaiseki",
+    roomId: "atami-stylish-suite",
+    name: "熱海の海鮮会席プラン",
+    nameEn: "Atami Seafood Kaiseki",
+    description:
+      "駿河湾の新鮮な海の幸を使った会席料理。天然温泉の露天風呂と共に、潮風を感じながらお楽しみください。",
+    mealType: "both",
+    planType: "standard",
+    checkInTime: "15:00",
+    checkOutTime: "11:00",
+    basePrice: 125000,
+    isOfficialExclusive: false,
+    benefits: [
+      {
+        id: "aperitif",
+        title: "食前酒サービス",
+        description: "地元の日本酒を食前酒として",
+        isOfficialExclusive: false,
+      },
+    ],
+    availability: generateAvailability(125000),
+    images: [{ url: "/images/plans/seafood-1.jpg", alt: "海鮮会席", isPrimary: true }],
+    cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
+  },
+  {
+    id: "atami-stylish-standard",
+    roomId: "atami-stylish-suite",
+    name: "シンプルステイ",
+    nameEn: "Simple Stay",
+    description: "朝食付きのシンプルなプラン。天然温泉の露天風呂でゆったりとお過ごしください。",
+    mealType: "breakfast",
+    planType: "standard",
+    checkInTime: "15:00",
+    checkOutTime: "11:00",
+    basePrice: 110000,
+    isOfficialExclusive: false,
+    benefits: [],
+    availability: generateAvailability(110000),
+    images: [{ url: "/images/plans/breakfast-1.jpg", alt: "朝食", isPrimary: true }],
+    cancellationPolicy: "3日前まで無料、前日50%、当日は100%のキャンセル料が発生します。",
+  },
+
+  // =====================================
+  // ふふ 熱海 - コンフォートスイート
+  // =====================================
+  {
+    id: "atami-comfort-kaiseki",
+    roomId: "atami-comfort-suite",
+    name: "【公式限定】プレミアム海鮮会席",
     nameEn: "Official Exclusive - Premium Seafood Kaiseki",
     description:
-      "駿河湾で水揚げされた新鮮な海の幸を贅沢に使った特別会席。伊勢海老・鮑・金目鯛など、最高級の食材をご堪能ください。",
+      "伊勢海老・鮑・金目鯛など、駿河湾の最高級食材を使った特別会席。広々とした空間で贅沢なひとときを。",
     mealType: "both",
     planType: "official-exclusive",
     checkInTime: "15:00",
     checkOutTime: "11:00",
-    basePrice: 180000,
+    basePrice: 155000,
     isOfficialExclusive: true,
     benefits: [
       {
@@ -377,19 +352,13 @@ export const mockPlans: Plan[] = [
         isOfficialExclusive: true,
       },
       {
-        id: "sunset-champagne",
-        title: "サンセットシャンパン",
-        description: "テラスでの夕日鑑賞にシャンパンをご用意",
-        isOfficialExclusive: true,
-      },
-      {
         id: "late-checkout",
         title: "レイトチェックアウト",
         description: "12:00までのご滞在（通常11:00）",
         isOfficialExclusive: true,
       },
     ],
-    availability: generateAvailability(180000),
+    availability: generateAvailability(155000),
     images: [
       { url: "/images/plans/seafood-1.jpg", alt: "海鮮会席", isPrimary: true },
       { url: "/images/plans/seafood-2.jpg", alt: "伊勢海老" },
@@ -397,17 +366,16 @@ export const mockPlans: Plan[] = [
     cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
   },
   {
-    id: "atami-ocean-benefits",
-    roomId: "atami-ocean-suite",
-    name: "オーシャンビュー特典プラン",
-    nameEn: "Ocean View Benefits Plan",
-    description:
-      "相模湾を一望する客室と、駿河湾の海の幸を使った夕朝食付きプラン。ウェルカムドリンク特典付き。",
+    id: "atami-comfort-benefits",
+    roomId: "atami-comfort-suite",
+    name: "温泉リラックスプラン",
+    nameEn: "Onsen Relaxation Plan",
+    description: "天然温泉の露天風呂でゆったりと過ごすプラン。駿河湾の海の幸を使った夕朝食付き。",
     mealType: "both",
     planType: "official-benefits",
     checkInTime: "15:00",
     checkOutTime: "11:00",
-    basePrice: 165000,
+    basePrice: 145000,
     isOfficialExclusive: false,
     benefits: [
       {
@@ -423,96 +391,16 @@ export const mockPlans: Plan[] = [
         isOfficialExclusive: false,
       },
     ],
-    availability: generateAvailability(165000),
-    images: [{ url: "/images/plans/seafood-1.jpg", alt: "海鮮会席", isPrimary: true }],
-    cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
-  },
-  {
-    id: "atami-ocean-standard",
-    roomId: "atami-ocean-suite",
-    name: "シーサイドステイ",
-    nameEn: "Seaside Stay",
-    description: "相模湾を望む客室で過ごすシンプルなプラン。朝食付き。",
-    mealType: "breakfast",
-    planType: "standard",
-    checkInTime: "15:00",
-    checkOutTime: "11:00",
-    basePrice: 150000,
-    isOfficialExclusive: false,
-    benefits: [],
-    availability: generateAvailability(150000),
-    images: [{ url: "/images/plans/breakfast-1.jpg", alt: "朝食", isPrimary: true }],
-    cancellationPolicy: "3日前まで無料、前日50%、当日は100%のキャンセル料が発生します。",
-  },
-
-  // =====================================
-  // ふふ 熱海 - コーナースイート
-  // =====================================
-  {
-    id: "atami-corner-kaiseki",
-    roomId: "atami-corner-suite",
-    name: "海辺の和会席プラン",
-    nameEn: "Japanese Kaiseki by the Sea",
-    description:
-      "駿河湾の新鮮な海の幸を使った本格和会席。二面採光の開放的な空間と客室露天風呂で、贅沢なひとときをお過ごしください。",
-    mealType: "both",
-    planType: "standard",
-    checkInTime: "15:00",
-    checkOutTime: "11:00",
-    basePrice: 145000,
-    isOfficialExclusive: false,
-    benefits: [
-      {
-        id: "aperitif",
-        title: "食前酒サービス",
-        description: "地元の日本酒を食前酒として",
-        isOfficialExclusive: false,
-      },
-    ],
     availability: generateAvailability(145000),
-    images: [
-      { url: "/images/plans/kaiseki-1.jpg", alt: "和会席", isPrimary: true },
-      { url: "/images/plans/kaiseki-2.jpg", alt: "前菜" },
-    ],
-    cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
-  },
-  {
-    id: "atami-corner-benefits",
-    roomId: "atami-corner-suite",
-    name: "温泉リラックスプラン",
-    nameEn: "Onsen Relaxation Plan",
-    description:
-      "客室露天風呂でゆったりと温泉を満喫できるプラン。アロマオイルのプレゼントと、スパの優先予約特典付き。",
-    mealType: "both",
-    planType: "official-benefits",
-    checkInTime: "15:00",
-    checkOutTime: "11:00",
-    basePrice: 140000,
-    isOfficialExclusive: false,
-    benefits: [
-      {
-        id: "aroma-oil",
-        title: "アロマオイルプレゼント",
-        description: "オリジナルアロマオイルをプレゼント",
-        isOfficialExclusive: false,
-      },
-      {
-        id: "spa-priority",
-        title: "スパ優先予約",
-        description: "スパの優先予約権",
-        isOfficialExclusive: false,
-      },
-    ],
-    availability: generateAvailability(140000),
     images: [{ url: "/images/plans/seafood-1.jpg", alt: "海鮮会席", isPrimary: true }],
     cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
   },
   {
-    id: "atami-corner-standard",
-    roomId: "atami-corner-suite",
+    id: "atami-comfort-standard",
+    roomId: "atami-comfort-suite",
     name: "シンプルステイ",
     nameEn: "Simple Stay",
-    description: "朝食付きのシンプルなプラン。夕食は熱海の街を散策しながらお楽しみください。",
+    description: "朝食付きのシンプルなプラン。広々とした空間と天然温泉をお楽しみください。",
     mealType: "breakfast",
     planType: "standard",
     checkInTime: "15:00",
@@ -521,6 +409,104 @@ export const mockPlans: Plan[] = [
     isOfficialExclusive: false,
     benefits: [],
     availability: generateAvailability(130000),
+    images: [{ url: "/images/plans/breakfast-1.jpg", alt: "朝食", isPrimary: true }],
+    cancellationPolicy: "3日前まで無料、前日50%、当日は100%のキャンセル料が発生します。",
+  },
+
+  // =====================================
+  // ふふ 熱海 - ラグジュアリースイート
+  // =====================================
+  {
+    id: "atami-luxury-premium",
+    roomId: "atami-luxury-suite",
+    name: "【公式限定】至高の熱海滞在",
+    nameEn: "Official Exclusive - Ultimate Atami Stay",
+    description:
+      "最上級のラグジュアリースイートで、駿河湾の最高級食材を使った特別会席とスチームサウナをお楽しみください。",
+    mealType: "both",
+    planType: "official-exclusive",
+    checkInTime: "14:00",
+    checkOutTime: "12:00",
+    basePrice: 190000,
+    isOfficialExclusive: true,
+    benefits: [
+      {
+        id: "upgrade-meal",
+        title: "料理グレードアップ",
+        description: "通常会席から最上級会席へ",
+        isOfficialExclusive: true,
+      },
+      {
+        id: "champagne",
+        title: "シャンパンサービス",
+        description: "お部屋にシャンパンをご用意",
+        isOfficialExclusive: true,
+      },
+      {
+        id: "early-checkin",
+        title: "アーリーチェックイン",
+        description: "14:00からのチェックイン（通常15:00）",
+        isOfficialExclusive: true,
+      },
+      {
+        id: "late-checkout",
+        title: "レイトチェックアウト",
+        description: "12:00までのご滞在（通常11:00）",
+        isOfficialExclusive: true,
+      },
+    ],
+    availability: generateAvailability(190000),
+    images: [
+      { url: "/images/plans/seafood-1.jpg", alt: "海鮮会席", isPrimary: true },
+      { url: "/images/plans/seafood-2.jpg", alt: "伊勢海老" },
+    ],
+    cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
+  },
+  {
+    id: "atami-luxury-benefits",
+    roomId: "atami-luxury-suite",
+    name: "サウナ＆温泉満喫プラン",
+    nameEn: "Sauna & Onsen Relaxation Plan",
+    description:
+      "スチームサウナと天然温泉の露天風呂を存分にお楽しみいただけるプラン。駿河湾の海の幸を使った夕朝食付き。",
+    mealType: "both",
+    planType: "official-benefits",
+    checkInTime: "15:00",
+    checkOutTime: "11:00",
+    basePrice: 175000,
+    isOfficialExclusive: false,
+    benefits: [
+      {
+        id: "welcome-drink",
+        title: "ウェルカムドリンク",
+        description: "到着時にドリンクサービス",
+        isOfficialExclusive: false,
+      },
+      {
+        id: "aroma-oil",
+        title: "アロマオイルプレゼント",
+        description: "オリジナルアロマオイルをプレゼント",
+        isOfficialExclusive: false,
+      },
+    ],
+    availability: generateAvailability(175000),
+    images: [{ url: "/images/plans/seafood-1.jpg", alt: "海鮮会席", isPrimary: true }],
+    cancellationPolicy: "7日前まで無料、3日前まで50%、前日・当日は100%のキャンセル料が発生します。",
+  },
+  {
+    id: "atami-luxury-standard",
+    roomId: "atami-luxury-suite",
+    name: "ラグジュアリーステイ",
+    nameEn: "Luxury Stay",
+    description: "朝食付きのシンプルなプラン。スチームサウナと天然温泉をお楽しみください。",
+    mealType: "breakfast",
+    planType: "standard",
+    checkInTime: "15:00",
+    checkOutTime: "11:00",
+    basePrice: 160000,
+    isOfficialExclusive: false,
+    benefits: [],
+    availability: generateAvailability(160000),
     images: [{ url: "/images/plans/breakfast-1.jpg", alt: "朝食", isPrimary: true }],
     cancellationPolicy: "3日前まで無料、前日50%、当日は100%のキャンセル料が発生します。",
   },
