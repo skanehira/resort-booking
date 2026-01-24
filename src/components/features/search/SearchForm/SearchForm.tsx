@@ -2,7 +2,9 @@ import { useState, useCallback, useMemo, memo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../../ui/Button";
+import { BottomSheet } from "../../../ui/BottomSheet";
 import { useSearch } from "../../../../contexts/SearchContext";
+import { useMediaQuery } from "../../../../hooks/useMediaQuery";
 import { mockHotels } from "../../../../data/mock";
 import { Calendar } from "../../../ui/Calendar";
 import { formatDateShort, getDayOfWeek } from "../../../../utils/date";
@@ -15,6 +17,7 @@ export function SearchForm() {
   const { filters, setHotelId, setCheckInDate, setCheckOutDate, setGuests } = useSearch();
   const [activeField, setActiveField] = useState<ActiveField>(null);
   const [dateStep, setDateStep] = useState<"checkIn" | "checkOut">("checkIn");
+  const isMobile = useMediaQuery("(max-width: 1023px)");
 
   const handleSubmit = useCallback(
     (e: React.FormEvent) => {
@@ -207,8 +210,8 @@ export function SearchForm() {
         </Button>
       </div>
 
-      {/* ドロップダウンパネル */}
-      {activeField === "hotel" && (
+      {/* PC: ドロップダウンパネル（lg以上で表示） */}
+      {activeField === "hotel" && !isMobile && (
         <div className="p-4 bg-white border border-[var(--color-border)] rounded-[var(--radius-lg)] shadow-lg">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
@@ -232,7 +235,7 @@ export function SearchForm() {
         </div>
       )}
 
-      {activeField === "date" && (
+      {activeField === "date" && !isMobile && (
         <div className="p-4 bg-white border border-[var(--color-border)] rounded-[var(--radius-lg)] shadow-lg">
           <div className="mb-3 text-sm text-[var(--color-text-muted)]">
             {dateStep === "checkIn" ? t("search.checkIn") : t("search.checkOut")}
@@ -245,7 +248,7 @@ export function SearchForm() {
         </div>
       )}
 
-      {activeField === "guest" && (
+      {activeField === "guest" && !isMobile && (
         <div className="p-4 bg-white border border-[var(--color-border)] rounded-[var(--radius-lg)] shadow-lg">
           <GuestCounterInline
             label={t("search.adults")}
@@ -279,6 +282,82 @@ export function SearchForm() {
           </button>
         </div>
       )}
+
+      {/* スマホ: ボトムシート（lg未満で表示） */}
+      <BottomSheet
+        isOpen={activeField === "hotel" && isMobile}
+        onClose={() => setActiveField(null)}
+        title={t("search.hotel")}
+      >
+        <div className="grid grid-cols-1 gap-2">
+          <button
+            type="button"
+            onClick={() => handleSelectHotel(null)}
+            className={`p-4 text-left rounded-[var(--radius-md)] transition-colors ${!filters.hotelId ? "bg-[var(--color-primary)] text-white" : "bg-[var(--color-bg-cream)] hover:bg-[var(--color-border-light)]"}`}
+          >
+            {t("search.allHotels")}
+          </button>
+          {mockHotels.map((hotel) => (
+            <button
+              key={hotel.id}
+              type="button"
+              onClick={() => handleSelectHotel(hotel.id)}
+              className={`p-4 text-left rounded-[var(--radius-md)] transition-colors ${filters.hotelId === hotel.id ? "bg-[var(--color-primary)] text-white" : "bg-[var(--color-bg-cream)] hover:bg-[var(--color-border-light)]"}`}
+            >
+              {hotel.name}
+            </button>
+          ))}
+        </div>
+      </BottomSheet>
+
+      <BottomSheet
+        isOpen={activeField === "date" && isMobile}
+        onClose={() => setActiveField(null)}
+        title={dateStep === "checkIn" ? t("search.checkIn") : t("search.checkOut")}
+      >
+        <Calendar
+          selectedDate={dateStep === "checkIn" ? filters.checkInDate : filters.checkOutDate}
+          onDateSelect={handleDateSelect}
+          minDate={dateStep === "checkOut" ? minDateForCheckOut : undefined}
+        />
+      </BottomSheet>
+
+      <BottomSheet
+        isOpen={activeField === "guest" && isMobile}
+        onClose={() => setActiveField(null)}
+        title={t("search.guests")}
+      >
+        <GuestCounterInline
+          label={t("search.adults")}
+          value={filters.guests.adults}
+          min={1}
+          max={6}
+          onChange={handleUpdateAdults}
+        />
+        <div className="border-t border-[var(--color-border-light)] my-3" />
+        <GuestCounterInline
+          label={t("search.children")}
+          value={filters.guests.children}
+          min={0}
+          max={4}
+          onChange={handleUpdateChildren}
+        />
+        <div className="border-t border-[var(--color-border-light)] my-3" />
+        <GuestCounterInline
+          label={t("search.infants")}
+          value={filters.guests.infants}
+          min={0}
+          max={2}
+          onChange={handleUpdateInfants}
+        />
+        <button
+          type="button"
+          onClick={handleCloseGuestPanel}
+          className="mt-6 w-full py-3 text-sm font-medium text-white bg-[var(--color-primary)] rounded-[var(--radius-md)] hover:bg-[var(--color-primary-dark)] transition-colors"
+        >
+          {t("filter.apply")}
+        </button>
+      </BottomSheet>
     </form>
   );
 }

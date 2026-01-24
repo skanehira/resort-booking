@@ -35,7 +35,7 @@ export const RoomCard = memo(function RoomCard({
   return (
     <Card hover className="group overflow-hidden">
       <Link
-        to={`/rooms/${room.id}/plans/${plans[0]?.id || "default"}${checkInDate && checkOutDate ? `?checkIn=${checkInDate}&checkOut=${checkOutDate}` : ""}`}
+        to={`/rooms/${room.id}/plans${checkInDate && checkOutDate ? `?checkIn=${checkInDate}&checkOut=${checkOutDate}` : ""}`}
         className="block"
       >
         {/* 画像 */}

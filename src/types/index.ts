@@ -58,6 +58,7 @@ export type FacilityType = "onsen" | "spa" | "private-dining";
 // Plan
 // =====================================
 export type MealType = "breakfast" | "dinner" | "both" | "none";
+export type PlanType = "official-exclusive" | "official-benefits" | "standard";
 
 export interface Benefit {
   id: string;
@@ -80,6 +81,7 @@ export interface Plan {
   nameEn: string;
   description: string;
   mealType: MealType;
+  planType: PlanType;
   checkInTime: string;
   checkOutTime: string;
   basePrice: number;

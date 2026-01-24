@@ -6,6 +6,7 @@ import {
   LandingPage,
   SearchPage,
   RoomListPage,
+  PlanListPage,
   PlanDetailPage,
   BookingFormPage,
   BookingCompletePage,
@@ -21,6 +22,7 @@ function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/rooms" element={<RoomListPage />} />
+          <Route path="/rooms/:roomId/plans" element={<PlanListPage />} />
           <Route path="/rooms/:roomId/plans/:planId" element={<PlanDetailPage />} />
           <Route path="/booking" element={<BookingFormPage />} />
           <Route path="/booking/complete" element={<BookingCompletePage />} />

@@ -235,7 +235,7 @@ export function PlanDetailPage() {
               <p className="text-sm text-[var(--color-text-secondary)] mb-6">{room.description}</p>
 
               {/* アメニティ */}
-              <Accordion defaultValue="amenities">
+              <Accordion type="multiple" defaultValue={["amenities", "cancellation"]}>
                 <AccordionItem value="amenities">
                   <AccordionTrigger value="amenities">アメニティ・設備</AccordionTrigger>
                   <AccordionContent value="amenities">

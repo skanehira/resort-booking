@@ -151,4 +151,35 @@ export const mockRooms: Room[] = [
     hasPrivateOnsen: true,
     viewType: "ocean",
   },
+  {
+    id: "atami-corner-suite",
+    hotelId: "fufu-atami",
+    name: "コーナースイート",
+    nameEn: "Corner Suite",
+    type: "suite",
+    size: 75,
+    capacity: 2,
+    pricePerNight: 130000,
+    description:
+      "角部屋ならではの二面採光で、相模湾と熱海の街並みを同時に楽しめるスイート。客室露天風呂からは開放的な海の眺望を満喫できます。",
+    amenities: [
+      { id: "wifi", name: "無料Wi-Fi" },
+      { id: "minibar", name: "ミニバー" },
+      { id: "safe", name: "金庫" },
+      { id: "tv", name: "大型テレビ" },
+      { id: "aircon", name: "エアコン" },
+    ],
+    images: [
+      {
+        url: "/images/rooms/atami-corner-1.jpg",
+        alt: "コーナースイート リビング",
+        isPrimary: true,
+      },
+      { url: "/images/rooms/atami-corner-2.jpg", alt: "コーナースイート 露天風呂" },
+      { url: "/images/rooms/atami-corner-3.jpg", alt: "コーナースイート 眺望" },
+    ],
+    features: ["オーシャンビュー", "客室露天風呂", "二面採光"],
+    hasPrivateOnsen: true,
+    viewType: "ocean",
+  },
 ];

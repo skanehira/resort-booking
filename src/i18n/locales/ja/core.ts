@@ -99,6 +99,13 @@ export default {
     perNight: "/泊",
     viewPlans: "プランを見る",
   },
+  planList: {
+    title: "プラン一覧",
+    count: "件",
+    roomNotFound: "客室が見つかりません",
+    backToRooms: "客室一覧に戻る",
+    noPlans: "現在利用可能なプランがありません",
+  },
   plan: {
     title: "プラン詳細",
     mealBreakfast: "朝食付き",
@@ -108,9 +115,11 @@ export default {
     checkIn: "チェックイン",
     checkOut: "チェックアウト",
     benefits: "特典",
-    officialExclusive: "公式サイト限定",
+    officialExclusive: "公式限定",
+    officialBenefits: "公式特典付き",
     cancellationPolicy: "キャンセルポリシー",
     selectPlan: "このプランを選択",
+    viewDetails: "詳細を見る",
   },
   booking: {
     title: "ご予約",

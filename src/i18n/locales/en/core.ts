@@ -99,6 +99,13 @@ export default {
     perNight: "/night",
     viewPlans: "View Plans",
   },
+  planList: {
+    title: "Available Plans",
+    count: " plans",
+    roomNotFound: "Room not found",
+    backToRooms: "Back to Rooms",
+    noPlans: "No plans available at this time",
+  },
   plan: {
     title: "Plan Details",
     mealBreakfast: "Breakfast included",
@@ -108,9 +115,11 @@ export default {
     checkIn: "Check-in",
     checkOut: "Check-out",
     benefits: "Benefits",
-    officialExclusive: "Official Site Exclusive",
+    officialExclusive: "Official Exclusive",
+    officialBenefits: "With Official Benefits",
     cancellationPolicy: "Cancellation Policy",
     selectPlan: "Select this plan",
+    viewDetails: "View Details",
   },
   booking: {
     title: "Reservation",
