@@ -15,8 +15,8 @@ describe("App", () => {
       </MemoryRouter>,
     );
 
-    // h1で「ふふ」が表示されること
-    expect(screen.getByRole("heading", { level: 1, name: "ふふ" })).toBeInTheDocument();
+    // h1で「ふふ FUFU JAPAN」が表示されること
+    expect(screen.getByRole("heading", { level: 1, name: "ふふ FUFU JAPAN" })).toBeInTheDocument();
     // ブランドストーリーのh2が表示されること
     expect(
       screen.getByRole("heading", { level: 2, name: "ときを味わう、日本リゾート「ふふ」。" }),
