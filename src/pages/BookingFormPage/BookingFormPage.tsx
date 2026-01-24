@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Container } from "../../components/layout/Container";
@@ -27,6 +27,7 @@ export function BookingFormPage() {
   const { booking, setContact, setPayment, setTotalPrice } = useBooking();
 
   const [currentStep, setCurrentStep] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
   const [contactData, setContactData] = useState<Partial<ContactInfo>>({});
   const [paymentData, setPaymentData] = useState<Partial<PaymentInfo>>({ method: "credit" });
   const [contactErrors, setContactErrors] = useState<Partial<Record<keyof ContactInfo, string>>>(
@@ -36,6 +37,16 @@ export function BookingFormPage() {
     {},
   );
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const stepContentRef = useRef<HTMLDivElement>(null);
+
+  // ステップ変更時のアニメーション
+  useEffect(() => {
+    if (stepContentRef.current) {
+      setIsAnimating(true);
+      const timer = setTimeout(() => setIsAnimating(false), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [currentStep]);
 
   const steps = ["情報入力", "お支払い", "確認"];
 
@@ -189,71 +200,78 @@ export function BookingFormPage() {
           {/* メインフォーム */}
           <div className="lg:col-span-2">
             <div className="bg-[var(--color-bg-white)] rounded-[var(--radius-lg)] p-6">
-              {currentStep === 0 && (
-                <ContactForm
-                  contact={contactData}
-                  onChange={setContactData}
-                  errors={contactErrors}
-                />
-              )}
+              <div
+                ref={stepContentRef}
+                className={`transition-all duration-300 ${
+                  isAnimating ? "opacity-0 translate-x-4" : "opacity-100 translate-x-0"
+                }`}
+              >
+                {currentStep === 0 && (
+                  <ContactForm
+                    contact={contactData}
+                    onChange={setContactData}
+                    errors={contactErrors}
+                  />
+                )}
 
-              {currentStep === 1 && (
-                <PaymentForm
-                  payment={paymentData}
-                  onChange={setPaymentData}
-                  errors={paymentErrors}
-                />
-              )}
+                {currentStep === 1 && (
+                  <PaymentForm
+                    payment={paymentData}
+                    onChange={setPaymentData}
+                    errors={paymentErrors}
+                  />
+                )}
 
-              {currentStep === 2 && (
-                <div className="space-y-6">
-                  <h2 className="font-medium text-lg text-[var(--color-text-primary)]">
-                    予約内容の確認
-                  </h2>
+                {currentStep === 2 && (
+                  <div className="space-y-6">
+                    <h2 className="font-medium text-lg text-[var(--color-text-primary)]">
+                      予約内容の確認
+                    </h2>
 
-                  {/* 連絡先確認 */}
-                  <div className="p-4 bg-[var(--color-bg-cream)] rounded-[var(--radius-md)]">
-                    <h3 className="text-sm font-medium text-[var(--color-text-primary)] mb-2">
-                      {t("booking.contact")}
-                    </h3>
-                    <p className="text-sm text-[var(--color-text-secondary)]">
-                      {contactData.lastName} {contactData.firstName}（{contactData.lastNameKana}{" "}
-                      {contactData.firstNameKana}）
-                    </p>
-                    <p className="text-sm text-[var(--color-text-secondary)]">
-                      {contactData.email}
-                    </p>
-                    <p className="text-sm text-[var(--color-text-secondary)]">
-                      {contactData.phone}
-                    </p>
+                    {/* 連絡先確認 */}
+                    <div className="p-4 bg-[var(--color-bg-cream)] rounded-[var(--radius-md)]">
+                      <h3 className="text-sm font-medium text-[var(--color-text-primary)] mb-2">
+                        {t("booking.contact")}
+                      </h3>
+                      <p className="text-sm text-[var(--color-text-secondary)]">
+                        {contactData.lastName} {contactData.firstName}（{contactData.lastNameKana}{" "}
+                        {contactData.firstNameKana}）
+                      </p>
+                      <p className="text-sm text-[var(--color-text-secondary)]">
+                        {contactData.email}
+                      </p>
+                      <p className="text-sm text-[var(--color-text-secondary)]">
+                        {contactData.phone}
+                      </p>
+                    </div>
+
+                    {/* 支払い方法確認 */}
+                    <div className="p-4 bg-[var(--color-bg-cream)] rounded-[var(--radius-md)]">
+                      <h3 className="text-sm font-medium text-[var(--color-text-primary)] mb-2">
+                        {t("booking.payment")}
+                      </h3>
+                      <p className="text-sm text-[var(--color-text-secondary)]">
+                        {paymentData.method === "credit"
+                          ? `${t("booking.creditCard")} **** ${paymentData.cardNumber?.slice(-4)}`
+                          : t("booking.onSite")}
+                      </p>
+                    </div>
+
+                    {/* 利用規約同意 */}
+                    <label className="flex items-center gap-3 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={agreedToTerms}
+                        onChange={(e) => setAgreedToTerms(e.target.checked)}
+                        className="w-4 h-4 text-[var(--color-primary)]"
+                      />
+                      <span className="text-sm text-[var(--color-text-secondary)]">
+                        {t("booking.agreeTerms")}
+                      </span>
+                    </label>
                   </div>
-
-                  {/* 支払い方法確認 */}
-                  <div className="p-4 bg-[var(--color-bg-cream)] rounded-[var(--radius-md)]">
-                    <h3 className="text-sm font-medium text-[var(--color-text-primary)] mb-2">
-                      {t("booking.payment")}
-                    </h3>
-                    <p className="text-sm text-[var(--color-text-secondary)]">
-                      {paymentData.method === "credit"
-                        ? `${t("booking.creditCard")} **** ${paymentData.cardNumber?.slice(-4)}`
-                        : t("booking.onSite")}
-                    </p>
-                  </div>
-
-                  {/* 利用規約同意 */}
-                  <label className="flex items-center gap-3 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={agreedToTerms}
-                      onChange={(e) => setAgreedToTerms(e.target.checked)}
-                      className="w-4 h-4 text-[var(--color-primary)]"
-                    />
-                    <span className="text-sm text-[var(--color-text-secondary)]">
-                      {t("booking.agreeTerms")}
-                    </span>
-                  </label>
-                </div>
-              )}
+                )}
+              </div>
 
               {/* ナビゲーションボタン */}
               <div className="flex justify-between mt-8 pt-6 border-t border-[var(--color-border)]">

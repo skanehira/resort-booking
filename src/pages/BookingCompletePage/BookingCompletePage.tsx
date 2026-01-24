@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Container } from "../../components/layout/Container";
@@ -7,10 +7,52 @@ import { ConfirmationCard } from "../../components/features/booking/Confirmation
 import { MembershipPromotion } from "../../components/features/booking/MembershipPromotion";
 import { useBooking } from "../../contexts/BookingContext";
 
+// 紙吹雪コンポーネント
+function Confetti() {
+  const [pieces, setPieces] = useState<{ id: number; left: number; delay: number; size: number }[]>(
+    [],
+  );
+
+  useEffect(() => {
+    const newPieces = Array.from({ length: 30 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      delay: Math.random() * 1000,
+      size: Math.random() * 8 + 6,
+    }));
+    setPieces(newPieces);
+  }, []);
+
+  return (
+    <>
+      {pieces.map((piece) => (
+        <div
+          key={piece.id}
+          className="confetti-piece"
+          style={{
+            left: `${piece.left}%`,
+            animationDelay: `${piece.delay}ms`,
+            width: `${piece.size}px`,
+            height: `${piece.size}px`,
+            borderRadius: Math.random() > 0.5 ? "50%" : "2px",
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
 export function BookingCompletePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { booking, resetBooking } = useBooking();
+  const [showConfetti, setShowConfetti] = useState(true);
+
+  // 紙吹雪を3秒後に非表示
+  useEffect(() => {
+    const timer = setTimeout(() => setShowConfetti(false), 3000);
+    return () => clearTimeout(timer);
+  }, []);
 
   // 予約番号を生成（デモ用）
   const bookingId = useMemo(() => {
@@ -41,12 +83,15 @@ export function BookingCompletePage() {
 
   return (
     <div className="min-h-screen bg-[var(--color-bg-base)] pt-20">
+      {/* 紙吹雪エフェクト */}
+      {showConfetti && <Confetti />}
+
       {/* ヘッダー */}
       <section className="bg-[var(--color-bg-white)] border-b border-[var(--color-border)]">
         <Container className="py-8">
           <div className="text-center">
-            {/* チェックマークアイコン */}
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-[var(--color-success)] rounded-full mb-4">
+            {/* チェックマークアイコン（アニメーション付き） */}
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-[var(--color-success)] rounded-full mb-4 animate-success-icon">
               <svg
                 className="w-8 h-8 text-white"
                 fill="none"
@@ -62,10 +107,12 @@ export function BookingCompletePage() {
               </svg>
             </div>
 
-            <h1 className="font-serif text-2xl sm:text-3xl text-[var(--color-text-primary)] mb-2">
+            <h1 className="font-serif text-2xl sm:text-3xl text-[var(--color-text-primary)] mb-2 animate-stagger-1">
               {t("complete.title")}
             </h1>
-            <p className="text-[var(--color-text-secondary)]">{t("complete.subtitle")}</p>
+            <p className="text-[var(--color-text-secondary)] animate-stagger-2">
+              {t("complete.subtitle")}
+            </p>
           </div>
         </Container>
       </section>
