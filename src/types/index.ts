@@ -15,6 +15,7 @@ export interface Hotel {
 // Room
 // =====================================
 export type RoomType = "japanese" | "western" | "japanese-western" | "suite" | "villa";
+export type BedType = "single" | "semi-double" | "double" | "twin" | "king";
 
 export interface RoomImage {
   url: string;
@@ -35,6 +36,7 @@ export interface Room {
   name: string;
   nameEn: string;
   type: RoomType;
+  bedType: BedType;
   size: number;
   capacity: number;
   pricePerNight: number;
@@ -45,6 +47,8 @@ export interface Room {
   features: string[];
   hasPrivateOnsen: boolean;
   viewType: ViewType;
+  isNonSmoking: boolean;
+  allowsPets: boolean;
 }
 
 export type ViewType = "ocean" | "mountain" | "garden" | "forest" | "river" | "fuji";
@@ -166,10 +170,14 @@ export interface SearchFilters {
     max: number | null;
   };
   roomTypes: RoomType[];
+  bedTypes: BedType[];
   viewTypes: ViewType[];
   mealTypes: MealFilterType[];
   amenities: AmenityType[];
   facilities: FacilityType[];
+  isNonSmoking: boolean | null;
+  allowsPets: boolean | null;
+  minSize: number | null;
 }
 
 // クイックフィルターの型

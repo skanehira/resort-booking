@@ -8,6 +8,7 @@ import type {
   AmenityType,
   FacilityType,
   RoomType,
+  BedType,
   ViewType,
 } from "../../../../types";
 
@@ -28,6 +29,14 @@ const roomTypeOptions: FilterOption[] = [
   { key: "japanese-western", labelKey: "filter.roomJapaneseWestern" },
   { key: "suite", labelKey: "filter.roomSuite" },
   { key: "villa", labelKey: "filter.roomVilla" },
+];
+
+const bedTypeOptions: FilterOption[] = [
+  { key: "single", labelKey: "filter.bedSingle" },
+  { key: "semi-double", labelKey: "filter.bedSemiDouble" },
+  { key: "double", labelKey: "filter.bedDouble" },
+  { key: "twin", labelKey: "filter.bedTwin" },
+  { key: "king", labelKey: "filter.bedKing" },
 ];
 
 const amenityOptions: FilterOption[] = [
@@ -56,9 +65,13 @@ export function FilterModal({ isOpen, onClose }: FilterModalProps) {
     filters,
     toggleMealType,
     toggleRoomType,
+    toggleBedType,
     toggleAmenity,
     toggleViewType,
     toggleFacility,
+    setIsNonSmoking,
+    setAllowsPets,
+    setMinSize,
     resetFilters,
   } = useSearch();
 
@@ -144,6 +157,14 @@ export function FilterModal({ isOpen, onClose }: FilterModalProps) {
           />
 
           <FilterSection
+            title={t("filter.sectionBedType")}
+            options={bedTypeOptions}
+            selectedKeys={filters.bedTypes}
+            onToggle={(key) => toggleBedType(key as BedType)}
+            getLabel={(labelKey) => t(labelKey)}
+          />
+
+          <FilterSection
             title={t("filter.sectionAmenity")}
             options={amenityOptions}
             selectedKeys={filters.amenities}
@@ -166,6 +187,48 @@ export function FilterModal({ isOpen, onClose }: FilterModalProps) {
             onToggle={(key) => toggleFacility(key as FacilityType)}
             getLabel={(labelKey) => t(labelKey)}
           />
+
+          {/* その他の条件 */}
+          <div className="py-4 border-t border-[var(--color-border)]">
+            <h4 className="text-sm font-medium text-[var(--color-text-primary)] mb-3">
+              {t("filter.sectionOther")}
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setIsNonSmoking(filters.isNonSmoking ? null : true)}
+                className={`px-4 py-2 text-sm rounded-full border transition-colors ${
+                  filters.isNonSmoking
+                    ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
+                    : "bg-white text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-primary)]"
+                }`}
+              >
+                {t("filter.nonSmokingRoom")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setAllowsPets(filters.allowsPets ? null : true)}
+                className={`px-4 py-2 text-sm rounded-full border transition-colors ${
+                  filters.allowsPets
+                    ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
+                    : "bg-white text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-primary)]"
+                }`}
+              >
+                {t("filter.petsAllowed")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMinSize(filters.minSize ? null : 40)}
+                className={`px-4 py-2 text-sm rounded-full border transition-colors ${
+                  filters.minSize
+                    ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
+                    : "bg-white text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-primary)]"
+                }`}
+              >
+                {t("filter.minSize40")}
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Footer */}

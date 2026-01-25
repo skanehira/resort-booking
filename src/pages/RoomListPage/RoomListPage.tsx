@@ -43,6 +43,34 @@ export function RoomListPage() {
       plans = plans.filter((plan) => roomIds.has(plan.roomId));
     }
 
+    // ベッドタイプでフィルター
+    if (filters.bedTypes.length > 0) {
+      rooms = rooms.filter((room) => filters.bedTypes.includes(room.bedType));
+      const roomIds = new Set(rooms.map((r) => r.id));
+      plans = plans.filter((plan) => roomIds.has(plan.roomId));
+    }
+
+    // 禁煙ルームでフィルター
+    if (filters.isNonSmoking) {
+      rooms = rooms.filter((room) => room.isNonSmoking);
+      const roomIds = new Set(rooms.map((r) => r.id));
+      plans = plans.filter((plan) => roomIds.has(plan.roomId));
+    }
+
+    // ペット可でフィルター
+    if (filters.allowsPets) {
+      rooms = rooms.filter((room) => room.allowsPets);
+      const roomIds = new Set(rooms.map((r) => r.id));
+      plans = plans.filter((plan) => roomIds.has(plan.roomId));
+    }
+
+    // 広さでフィルター
+    if (filters.minSize) {
+      rooms = rooms.filter((room) => room.size >= filters.minSize!);
+      const roomIds = new Set(rooms.map((r) => r.id));
+      plans = plans.filter((plan) => roomIds.has(plan.roomId));
+    }
+
     // 価格範囲でフィルター
     if (filters.priceRange.min !== null || filters.priceRange.max !== null) {
       plans = plans.filter((plan) => {

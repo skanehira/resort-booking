@@ -8,6 +8,7 @@ export const mockRooms: Room[] = [
     name: "富士スイート",
     nameEn: "Fuji Suite",
     type: "suite",
+    bedType: "king",
     size: 85,
     capacity: 2,
     pricePerNight: 120000,
@@ -35,6 +36,8 @@ export const mockRooms: Room[] = [
     features: ["富士山正面", "客室露天風呂", "テラス"],
     hasPrivateOnsen: true,
     viewType: "mountain",
+    isNonSmoking: true,
+    allowsPets: false,
   },
   // ふふ 奈良
   {
@@ -43,6 +46,7 @@ export const mockRooms: Room[] = [
     name: "フォレストヴィラ",
     nameEn: "Forest Villa",
     type: "villa",
+    bedType: "twin",
     size: 120,
     capacity: 4,
     pricePerNight: 180000,
@@ -67,6 +71,8 @@ export const mockRooms: Room[] = [
     features: ["独立型ヴィラ", "プライベートガーデン", "客室露天風呂"],
     hasPrivateOnsen: true,
     viewType: "forest",
+    isNonSmoking: true,
+    allowsPets: true,
   },
   {
     id: "nara-garden-suite",
@@ -74,6 +80,7 @@ export const mockRooms: Room[] = [
     name: "ガーデンスイート",
     nameEn: "Garden Suite",
     type: "japanese-western",
+    bedType: "twin",
     size: 65,
     capacity: 2,
     pricePerNight: 85000,
@@ -96,6 +103,8 @@ export const mockRooms: Room[] = [
     features: ["日本庭園ビュー", "和室"],
     hasPrivateOnsen: false,
     viewType: "garden",
+    isNonSmoking: true,
+    allowsPets: false,
   },
   // ふふ 熱海
   {
@@ -104,6 +113,7 @@ export const mockRooms: Room[] = [
     name: "スタイリッシュスイート",
     nameEn: "Stylish Suite",
     type: "suite",
+    bedType: "double",
     size: 65,
     capacity: 3,
     pricePerNight: 110000,
@@ -130,6 +140,8 @@ export const mockRooms: Room[] = [
     features: ["天然温泉露天風呂", "潮風と木々のゆらぎ"],
     hasPrivateOnsen: true,
     viewType: "forest",
+    isNonSmoking: true,
+    allowsPets: false,
   },
   {
     id: "atami-comfort-suite",
@@ -137,6 +149,7 @@ export const mockRooms: Room[] = [
     name: "コンフォートスイート",
     nameEn: "Comfort Suite",
     type: "suite",
+    bedType: "twin",
     size: 75,
     capacity: 3,
     pricePerNight: 130000,
@@ -163,6 +176,8 @@ export const mockRooms: Room[] = [
     features: ["天然温泉露天風呂", "潮風と木々のゆらぎ", "広々とした空間"],
     hasPrivateOnsen: true,
     viewType: "forest",
+    isNonSmoking: false,
+    allowsPets: false,
   },
   {
     id: "atami-luxury-suite",
@@ -170,6 +185,7 @@ export const mockRooms: Room[] = [
     name: "ラグジュアリースイート",
     nameEn: "Luxury Suite",
     type: "suite",
+    bedType: "king",
     size: 90,
     capacity: 4,
     pricePerNight: 160000,
@@ -199,5 +215,7 @@ export const mockRooms: Room[] = [
     features: ["天然温泉露天風呂", "スチームサウナ", "潮風と木々のゆらぎ", "広々とした空間"],
     hasPrivateOnsen: true,
     viewType: "forest",
+    isNonSmoking: true,
+    allowsPets: true,
   },
 ];

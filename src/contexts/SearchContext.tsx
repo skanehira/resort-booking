@@ -3,6 +3,7 @@ import type {
   SearchFilters,
   GuestCount,
   RoomType,
+  BedType,
   ViewType,
   MealFilterType,
   AmenityType,
@@ -18,10 +19,14 @@ interface SearchContextType {
   setGuests: (guests: GuestCount) => void;
   setPriceRange: (min: number | null, max: number | null) => void;
   toggleRoomType: (roomType: RoomType) => void;
+  toggleBedType: (bedType: BedType) => void;
   toggleViewType: (viewType: ViewType) => void;
   toggleMealType: (mealType: MealFilterType) => void;
   toggleAmenity: (amenity: AmenityType) => void;
   toggleFacility: (facility: FacilityType) => void;
+  setIsNonSmoking: (value: boolean | null) => void;
+  setAllowsPets: (value: boolean | null) => void;
+  setMinSize: (value: number | null) => void;
   resetFilters: () => void;
 }
 
@@ -39,10 +44,14 @@ const getInitialFilters = (): SearchFilters => {
     guests: defaultGuests,
     priceRange: { min: null, max: null },
     roomTypes: [],
+    bedTypes: [],
     viewTypes: [],
     mealTypes: [],
     amenities: [],
     facilities: [],
+    isNonSmoking: null,
+    allowsPets: null,
+    minSize: null,
   };
 };
 
@@ -87,6 +96,15 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const toggleBedType = useCallback((bedType: BedType) => {
+    setFilters((prev) => ({
+      ...prev,
+      bedTypes: prev.bedTypes.includes(bedType)
+        ? prev.bedTypes.filter((b) => b !== bedType)
+        : [...prev.bedTypes, bedType],
+    }));
+  }, []);
+
   const toggleViewType = useCallback((viewType: ViewType) => {
     setFilters((prev) => ({
       ...prev,
@@ -123,6 +141,18 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const setIsNonSmoking = useCallback((value: boolean | null) => {
+    setFilters((prev) => ({ ...prev, isNonSmoking: value }));
+  }, []);
+
+  const setAllowsPets = useCallback((value: boolean | null) => {
+    setFilters((prev) => ({ ...prev, allowsPets: value }));
+  }, []);
+
+  const setMinSize = useCallback((value: number | null) => {
+    setFilters((prev) => ({ ...prev, minSize: value }));
+  }, []);
+
   const resetFilters = useCallback(() => {
     setFilters(getInitialFilters());
   }, []);
@@ -137,10 +167,14 @@ export function SearchProvider({ children }: { children: ReactNode }) {
         setGuests,
         setPriceRange,
         toggleRoomType,
+        toggleBedType,
         toggleViewType,
         toggleMealType,
         toggleAmenity,
         toggleFacility,
+        setIsNonSmoking,
+        setAllowsPets,
+        setMinSize,
         resetFilters,
       }}
     >
