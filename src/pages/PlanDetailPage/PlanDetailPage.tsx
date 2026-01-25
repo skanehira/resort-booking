@@ -1,4 +1,4 @@
-import { useMemo, useEffect } from "react";
+import { useMemo, useEffect, useState, useCallback } from "react";
 import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Container } from "../../components/layout/Container";
@@ -11,6 +11,7 @@ import {
   AccordionContent,
 } from "../../components/ui/Accordion";
 import { AmenityList } from "../../components/features/room/AmenityList";
+import { DateSelectionModal } from "../../components/features/booking/DateSelectionModal";
 import { useBooking } from "../../contexts/BookingContext";
 import { mockRooms, mockPlans, mockHotels } from "../../data/mock";
 import { formatDateJa, calculateNights } from "../../utils/date";
@@ -22,6 +23,7 @@ export function PlanDetailPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { setRoom, setPlan, setHotel, setDates, booking } = useBooking();
+  const [showDateModal, setShowDateModal] = useState(false);
 
   // URLパラメータから日付を取得
   const checkInDate = searchParams.get("checkIn") || booking.checkInDate;
@@ -57,24 +59,56 @@ export function PlanDetailPage() {
     ? (`rooms.view${room.viewType.charAt(0).toUpperCase() + room.viewType.slice(1)}` as const)
     : "rooms.viewOcean";
 
+  // 日付選択モーダルでの確定処理
+  const handleDateConfirm = useCallback(
+    (newCheckInDate: string, newCheckOutDate: string) => {
+      setShowDateModal(false);
+      if (room && plan && hotel) {
+        setRoom(room);
+        setPlan(plan);
+        setHotel(hotel);
+        setDates(newCheckInDate, newCheckOutDate);
+        const params = new URLSearchParams();
+        params.set("roomId", room.id);
+        params.set("planId", plan.id);
+        params.set("checkIn", newCheckInDate);
+        params.set("checkOut", newCheckOutDate);
+        navigate(`/booking?${params.toString()}`);
+      }
+    },
+    [room, plan, hotel, setRoom, setPlan, setHotel, setDates, navigate],
+  );
+
   // 予約ボタン押下時
-  const handleBooking = () => {
+  const handleBooking = useCallback(() => {
+    if (!checkInDate || !checkOutDate) {
+      setShowDateModal(true);
+      return;
+    }
     if (room && plan && hotel) {
       setRoom(room);
       setPlan(plan);
       setHotel(hotel);
-      if (checkInDate && checkOutDate) {
-        setDates(checkInDate, checkOutDate);
-      }
-      // URLパラメータに予約情報を含める（直接アクセス時の復元用）
+      setDates(checkInDate, checkOutDate);
       const params = new URLSearchParams();
       params.set("roomId", room.id);
       params.set("planId", plan.id);
-      if (checkInDate) params.set("checkIn", checkInDate);
-      if (checkOutDate) params.set("checkOut", checkOutDate);
+      params.set("checkIn", checkInDate);
+      params.set("checkOut", checkOutDate);
       navigate(`/booking?${params.toString()}`);
     }
-  };
+  }, [
+    checkInDate,
+    checkOutDate,
+    room,
+    plan,
+    hotel,
+    setRoom,
+    setPlan,
+    setHotel,
+    setDates,
+    navigate,
+  ]);
 
   // コンテキストの初期化
   useEffect(() => {
@@ -320,6 +354,16 @@ export function PlanDetailPage() {
           </div>
         </div>
       </Container>
+
+      {/* 日付選択モーダル */}
+      <DateSelectionModal
+        isOpen={showDateModal}
+        onClose={() => setShowDateModal(false)}
+        onConfirm={handleDateConfirm}
+        hotelId={room?.hotelId}
+        initialCheckInDate={checkInDate}
+        initialCheckOutDate={checkOutDate}
+      />
     </div>
   );
 }

@@ -72,6 +72,12 @@ export function BookingFormPage() {
     const checkIn = searchParams.get("checkIn");
     const checkOut = searchParams.get("checkOut");
 
+    // 日付がない場合は客室一覧にリダイレクト
+    if (!checkIn || !checkOut) {
+      navigate("/rooms");
+      return;
+    }
+
     if (roomId && planId && !booking.room) {
       const room = mockRooms.find((r) => r.id === roomId);
       const plan = mockPlans.find((p) => p.id === planId);
@@ -81,12 +87,10 @@ export function BookingFormPage() {
         setRoom(room);
         setPlan(plan);
         setHotel(hotel);
-        if (checkIn && checkOut) {
-          setDates(checkIn, checkOut);
-        }
+        setDates(checkIn, checkOut);
       }
     }
-  }, [searchParams, booking.room, setRoom, setPlan, setHotel, setDates]);
+  }, [searchParams, booking.room, setRoom, setPlan, setHotel, setDates, navigate]);
 
   const steps = [t("booking.steps.input"), t("booking.steps.payment"), t("booking.steps.confirm")];
 
