@@ -14,12 +14,42 @@ function generateAvailability(basePrice: number): Plan["availability"] {
     // 週末は価格アップ、空室少なめ
     const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
     const priceMultiplier = isWeekend ? 1.3 : 1;
-    const baseRemaining = isWeekend ? 2 : 5;
+
+    // 残室数を多様に: 0(満室), 1-4(警告表示), 5以上(表示なし)
+    // 日付をシードにして、同じ日は同じ残室数になるようにする
+    const seed = (date.getTime() / 86400000) % 10;
+    let remainingRooms: number;
+
+    if (isWeekend) {
+      // 週末: 満室〜3室
+      if (seed < 1) {
+        remainingRooms = 0; // 満室
+      } else if (seed < 4) {
+        remainingRooms = 1;
+      } else if (seed < 7) {
+        remainingRooms = 2;
+      } else {
+        remainingRooms = 3;
+      }
+    } else {
+      // 平日: 1室〜6室以上
+      if (seed < 2) {
+        remainingRooms = 1;
+      } else if (seed < 4) {
+        remainingRooms = 2;
+      } else if (seed < 5) {
+        remainingRooms = 3;
+      } else if (seed < 6) {
+        remainingRooms = 4;
+      } else {
+        remainingRooms = Math.floor(Math.random() * 3) + 5; // 5-7室
+      }
+    }
 
     availability.push({
       date: dateStr,
-      isAvailable: Math.random() > 0.2,
-      remainingRooms: Math.floor(Math.random() * baseRemaining) + 1,
+      isAvailable: remainingRooms > 0,
+      remainingRooms,
       price: Math.round(basePrice * priceMultiplier),
     });
   }
