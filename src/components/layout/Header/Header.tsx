@@ -74,31 +74,53 @@ export function Header({ transparent = false }: HeaderProps) {
               </button>
             </nav>
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`md:hidden p-2 ${textColor}`}
-              aria-label={isMobileMenuOpen ? t("header.closeMenu") : t("header.openMenu")}
-              aria-expanded={isMobileMenuOpen}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {isMobileMenuOpen ? (
+            {/* Mobile: Language Toggle + Menu Button */}
+            <div className="md:hidden flex items-center gap-1">
+              <button
+                onClick={toggleLanguage}
+                className={`p-2 ${textColor}`}
+                aria-label={i18n.language === "ja" ? "Switch to English" : "日本語に切り替え"}
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
+                    strokeWidth={1.5}
+                    d="M12 21a9 9 0 100-18 9 9 0 000 18z"
                   />
-                ) : (
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
+                    strokeWidth={1.5}
+                    d="M3.6 9h16.8M3.6 15h16.8M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9z"
                   />
-                )}
-              </svg>
-            </button>
+                </svg>
+              </button>
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className={`p-2 ${textColor}`}
+                aria-label={isMobileMenuOpen ? t("header.closeMenu") : t("header.openMenu")}
+                aria-expanded={isMobileMenuOpen}
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  {isMobileMenuOpen ? (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  ) : (
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  )}
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -173,18 +195,6 @@ export function Header({ transparent = false }: HeaderProps) {
               >
                 {t("header.rooms")}
               </Link>
-              {/* 区切り線 */}
-              <div className="w-8 h-px bg-[#c9a96e]/30" />
-              <button
-                onClick={() => {
-                  toggleLanguage();
-                  setIsMobileMenuOpen(false);
-                }}
-                className="mobile-menu-item font-serif text-2xl text-white/90 hover:text-[#c9a96e]
-                           transition-colors duration-300 tracking-[0.15em]"
-              >
-                {i18n.language === "ja" ? "English" : "日本語"}
-              </button>
             </div>
           </nav>
         </div>
