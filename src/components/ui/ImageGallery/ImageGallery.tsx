@@ -25,7 +25,7 @@ export function ImageGallery({ images, className = "" }: ImageGalleryProps) {
   return (
     <div className={className}>
       {/* メイン画像 */}
-      <div className="relative aspect-video overflow-hidden rounded-[var(--radius-lg)] mb-4">
+      <div className="relative aspect-video overflow-hidden mb-0.5">
         <img
           src={getAssetPath(activeImage.url)}
           alt={activeImage.alt}

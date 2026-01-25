@@ -212,7 +212,7 @@ export const RoomCard = memo(function RoomCard({
       <div className="hidden lg:block relative">
         <ImageGallery
           images={room.images}
-          className="[&>div:first-child]:aspect-[21/9] [&>div:last-child]:px-3 [&>div:last-child]:py-3"
+          className="[&>div:first-child]:aspect-[21/9] [&>div:last-child]:px-0 [&>div:last-child]:py-3"
         />
         {isOfficialExclusive && <OfficialExclusiveBadge />}
       </div>
@@ -233,7 +233,7 @@ export const RoomCard = memo(function RoomCard({
       <div className="lg:hidden relative">
         <ImageGallery
           images={room.images}
-          className="[&>div:first-child]:mb-2 [&>div:last-child]:px-2 [&>div:last-child]:pb-2"
+          className="[&>div:first-child]:mb-2 [&>div:last-child]:px-0 [&>div:last-child]:pb-2"
         />
         {isOfficialExclusive && <OfficialExclusiveBadge />}
       </div>
