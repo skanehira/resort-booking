@@ -32,14 +32,10 @@ const defaultGuests: GuestCount = {
 };
 
 const getInitialFilters = (): SearchFilters => {
-  const today = new Date();
-  const checkIn = addDays(today, 7);
-  const checkOut = addDays(today, 8);
-
   return {
     hotelId: null,
-    checkInDate: formatDate(checkIn),
-    checkOutDate: formatDate(checkOut),
+    checkInDate: null,
+    checkOutDate: null,
     guests: defaultGuests,
     priceRange: { min: null, max: null },
     roomTypes: [],
