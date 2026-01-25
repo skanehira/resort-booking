@@ -16,6 +16,8 @@ export interface CalendarProps {
   availability?: Availability[];
   minDate?: Date;
   disabledDates?: string[];
+  selectedCheckInDate?: string | null;
+  selectedCheckOutDate?: string | null;
 }
 
 interface CalendarDay {
@@ -26,6 +28,8 @@ interface CalendarDay {
   isToday: boolean;
   isPast: boolean;
   isSelected: boolean;
+  isCheckIn: boolean;
+  isCheckOut: boolean;
   isDisabled: boolean;
   availability?: Availability;
 }
@@ -36,6 +40,8 @@ export function Calendar({
   availability = [],
   minDate,
   disabledDates = [],
+  selectedCheckInDate,
+  selectedCheckOutDate,
 }: CalendarProps) {
   const { i18n } = useTranslation();
   const today = getToday();
@@ -82,6 +88,8 @@ export function Calendar({
         isToday: false,
         isPast: true,
         isSelected: false,
+        isCheckIn: false,
+        isCheckOut: false,
         isDisabled: true,
         availability: undefined,
       });
@@ -98,6 +106,8 @@ export function Calendar({
       const isDisabledDate = disabledDates.includes(dateStr);
       const avail = availabilityMap.get(dateStr);
       const isUnavailable = avail ? !avail.isAvailable : false;
+      const isCheckIn = dateStr === selectedCheckInDate;
+      const isCheckOut = dateStr === selectedCheckOutDate;
 
       days.push({
         date,
@@ -106,7 +116,9 @@ export function Calendar({
         isCurrentMonth: true,
         isToday,
         isPast,
-        isSelected: dateStr === selectedDate,
+        isSelected: dateStr === selectedDate || isCheckIn || isCheckOut,
+        isCheckIn,
+        isCheckOut,
         isDisabled: isPast || isBeforeMinDate || isDisabledDate || isUnavailable,
         availability: avail,
       });
@@ -128,13 +140,25 @@ export function Calendar({
         isToday: false,
         isPast: false,
         isSelected: false,
+        isCheckIn: false,
+        isCheckOut: false,
         isDisabled: true,
         availability: undefined,
       });
     }
 
     return days;
-  }, [year, month, today, selectedDate, minDate, disabledDates, availabilityMap]);
+  }, [
+    year,
+    month,
+    today,
+    selectedDate,
+    minDate,
+    disabledDates,
+    availabilityMap,
+    selectedCheckInDate,
+    selectedCheckOutDate,
+  ]);
 
   const goToPrevMonth = () => {
     setCurrentMonth(new Date(year, month - 1, 1));
@@ -237,7 +261,7 @@ export function Calendar({
               >
                 {day.dayOfMonth}
               </span>
-              {day.availability && day.isCurrentMonth && !day.isDisabled && (
+              {day.availability && day.isCurrentMonth && !day.isPast && (
                 <>
                   <span
                     className={`
