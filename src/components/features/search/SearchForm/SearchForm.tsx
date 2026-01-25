@@ -173,7 +173,9 @@ export function SearchForm() {
               {t("search.checkIn")} 〜 {t("search.checkOut")}
             </span>
             <span className="text-sm font-medium text-[var(--color-text-primary)]">
-              {formatDisplayDate(filters.checkInDate)} 〜 {formatDisplayDate(filters.checkOutDate)}
+              {filters.checkInDate && filters.checkOutDate
+                ? `${formatDisplayDate(filters.checkInDate)} 〜 ${formatDisplayDate(filters.checkOutDate)}`
+                : t("search.selectDate")}
             </span>
           </div>
         </button>

@@ -77,29 +77,31 @@ export function RoomListPage() {
           </h1>
 
           {/* 検索条件サマリー */}
-          {filters.checkInDate && filters.checkOutDate && (
-            <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--color-text-secondary)]">
-              <span>
-                {i18n.language === "ja"
-                  ? `${formatDateJa(filters.checkInDate)} 〜 ${formatDateJa(filters.checkOutDate)}`
-                  : `${new Date(filters.checkInDate).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                    })} - ${new Date(filters.checkOutDate).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                    })}`}
-              </span>
-              <span className="text-[var(--color-text-muted)]">|</span>
-              <span>{t("booking.nights", { count: nights })}</span>
-              <span className="text-[var(--color-text-muted)]">|</span>
-              <span>
-                {t("search.adults")} {filters.guests.adults}
-                {filters.guests.children > 0 &&
-                  `, ${t("search.children")} ${filters.guests.children}`}
-              </span>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2 text-sm text-[var(--color-text-secondary)]">
+            {filters.checkInDate && filters.checkOutDate ? (
+              <>
+                <span>
+                  {i18n.language === "ja"
+                    ? `${formatDateJa(filters.checkInDate)} 〜 ${formatDateJa(filters.checkOutDate)}`
+                    : `${new Date(filters.checkInDate).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                      })} - ${new Date(filters.checkOutDate).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                      })}`}
+                </span>
+                <span className="text-[var(--color-text-muted)]">|</span>
+                <span>{t("booking.nights", { count: nights })}</span>
+                <span className="text-[var(--color-text-muted)]">|</span>
+              </>
+            ) : null}
+            <span>
+              {t("search.adults")} {filters.guests.adults}
+              {filters.guests.children > 0 &&
+                `, ${t("search.children")} ${filters.guests.children}`}
+            </span>
+          </div>
         </Container>
       </section>
 
