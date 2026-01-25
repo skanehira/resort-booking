@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Container } from "../../components/layout/Container";
 import { Button } from "../../components/ui/Button";
 import { Badge } from "../../components/ui/Badge";
-import { ImageGallery } from "../../components/ui/ImageGallery";
 import {
   Accordion,
   AccordionItem,
@@ -44,13 +43,6 @@ export function PlanDetailPage() {
     if (!plan) return 0;
     return calculateTotalPrice(plan.basePrice, nights, booking.guests);
   }, [plan, nights, booking.guests]);
-
-  // 画像を結合
-  const allImages = useMemo(() => {
-    const planImages = plan?.images || [];
-    const roomImages = room?.images || [];
-    return [...planImages, ...roomImages];
-  }, [plan, room]);
 
   // 食事タイプの翻訳
   const mealTypeLabels: Record<string, string> = {
@@ -137,9 +129,6 @@ export function PlanDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* メインコンテンツ */}
           <div className="lg:col-span-2">
-            {/* 画像ギャラリー */}
-            <ImageGallery images={allImages} className="mb-8" />
-
             {/* プラン情報 */}
             <div className="bg-[var(--color-bg-white)] rounded-[var(--radius-lg)] p-6 mb-6">
               {/* バッジ */}
