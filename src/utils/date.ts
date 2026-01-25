@@ -1,8 +1,11 @@
 /**
- * 日付をYYYY-MM-DD形式の文字列に変換
+ * 日付をYYYY-MM-DD形式の文字列に変換（ローカル時刻を使用）
  */
 export function formatDate(date: Date): string {
-  return date.toISOString().split("T")[0];
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 /**
