@@ -100,6 +100,10 @@ export default {
     fromPrice: "{{price}}円〜",
     perNight: "/泊",
     viewPlans: "プランを見る",
+    viewAllPlans: "プランをすべてみる ({{count}})",
+    showMorePlans: "他{{count}}件のプランを表示",
+    closePlans: "閉じる",
+    detailAndReserve: "詳細・予約",
     amenities: "アメニティ・設備",
   },
   planList: {

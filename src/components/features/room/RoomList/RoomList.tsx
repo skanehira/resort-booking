@@ -23,7 +23,7 @@ export function RoomList({ rooms, plans, checkInDate, checkOutDate }: RoomListPr
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="flex flex-col gap-6">
       {rooms.map((room) => (
         <RoomCard
           key={room.id}

@@ -100,6 +100,10 @@ export default {
     fromPrice: "From ¥{{price}}",
     perNight: "/night",
     viewPlans: "View Plans",
+    viewAllPlans: "View all plans ({{count}})",
+    showMorePlans: "Show {{count}} more plans",
+    closePlans: "Close",
+    detailAndReserve: "Details & Reserve",
     amenities: "Amenities",
   },
   planList: {
