@@ -248,6 +248,8 @@ export function SearchForm() {
           </div>
           <Calendar
             selectedDate={dateStep === "checkIn" ? filters.checkInDate : filters.checkOutDate}
+            selectedCheckInDate={filters.checkInDate}
+            selectedCheckOutDate={filters.checkOutDate}
             onDateSelect={handleDateSelect}
             minDate={dateStep === "checkOut" ? minDateForCheckOut : undefined}
             availability={availability}
@@ -324,6 +326,8 @@ export function SearchForm() {
       >
         <Calendar
           selectedDate={dateStep === "checkIn" ? filters.checkInDate : filters.checkOutDate}
+          selectedCheckInDate={filters.checkInDate}
+          selectedCheckOutDate={filters.checkOutDate}
           onDateSelect={handleDateSelect}
           minDate={dateStep === "checkOut" ? minDateForCheckOut : undefined}
           availability={availability}

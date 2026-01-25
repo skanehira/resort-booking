@@ -6,6 +6,7 @@ import { Button } from "../../../ui/Button";
 import { BottomSheet } from "../../../ui/BottomSheet";
 import { useMediaQuery } from "../../../../hooks/useMediaQuery";
 import { useAvailabilityByDate } from "../../../../hooks/useAvailabilityByDate";
+import { addDays, formatDate } from "../../../../utils/date";
 
 interface DateSelectionModalProps {
   isOpen: boolean;
@@ -46,7 +47,10 @@ export function DateSelectionModal({
     (date: string) => {
       if (dateStep === "checkIn") {
         setCheckInDate(date);
-        setCheckOutDate(null);
+        // チェックアウト日を自動で翌日に設定
+        const nextDay = addDays(new Date(date), 1);
+        setCheckOutDate(formatDate(nextDay));
+        setDateStep("checkOut");
       } else {
         setCheckOutDate(date);
       }

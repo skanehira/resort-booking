@@ -101,8 +101,8 @@ export function Calendar({
       const dateStr = formatDate(date);
       const isToday = dateStr === formatDate(today);
       const isPast = isPastDate(date);
-      const effectiveMinDate = minDate || today;
-      const isBeforeMinDate = date < effectiveMinDate;
+      const minDateStr = minDate ? formatDate(minDate) : formatDate(today);
+      const isBeforeMinDate = dateStr < minDateStr;
       const isDisabledDate = disabledDates.includes(dateStr);
       const avail = availabilityMap.get(dateStr);
       const isUnavailable = avail ? !avail.isAvailable : false;
