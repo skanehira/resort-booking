@@ -5,6 +5,7 @@ import { Button } from "../../../ui/Button";
 import { BottomSheet } from "../../../ui/BottomSheet";
 import { useSearch } from "../../../../contexts/SearchContext";
 import { useMediaQuery } from "../../../../hooks/useMediaQuery";
+import { useAvailabilityByDate } from "../../../../hooks/useAvailabilityByDate";
 import { mockHotels } from "../../../../data/mock";
 import { Calendar } from "../../../ui/Calendar";
 import { formatDateShort, getDayOfWeek } from "../../../../utils/date";
@@ -64,6 +65,9 @@ export function SearchForm() {
     () => mockHotels.find((h) => h.id === filters.hotelId),
     [filters.hotelId],
   );
+
+  // 施設に基づいた空室情報を取得
+  const availability = useAvailabilityByDate(filters.hotelId);
 
   const guestSummary = useMemo(
     () =>
@@ -244,6 +248,7 @@ export function SearchForm() {
             selectedDate={dateStep === "checkIn" ? filters.checkInDate : filters.checkOutDate}
             onDateSelect={handleDateSelect}
             minDate={dateStep === "checkOut" ? minDateForCheckOut : undefined}
+            availability={availability}
           />
         </div>
       )}
@@ -319,6 +324,7 @@ export function SearchForm() {
           selectedDate={dateStep === "checkIn" ? filters.checkInDate : filters.checkOutDate}
           onDateSelect={handleDateSelect}
           minDate={dateStep === "checkOut" ? minDateForCheckOut : undefined}
+          availability={availability}
         />
       </BottomSheet>
 

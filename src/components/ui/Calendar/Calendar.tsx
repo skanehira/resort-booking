@@ -7,7 +7,7 @@ import {
   isPastDate,
   getToday,
 } from "../../../utils/date";
-import { formatPriceNumber } from "../../../utils/price";
+import { formatPrice } from "../../../utils/price";
 import type { Availability } from "../../../types";
 
 export interface CalendarProps {
@@ -238,23 +238,29 @@ export function Calendar({
                 {day.dayOfMonth}
               </span>
               {day.availability && day.isCurrentMonth && !day.isDisabled && (
-                <span
-                  className={`
-                    text-[10px] mt-1
-                    ${day.isSelected ? "text-white/80" : "text-[var(--color-primary)]"}
-                  `}
-                >
-                  ¥{formatPriceNumber(Math.floor(day.availability.price / 1000))}k
-                </span>
+                <>
+                  <span
+                    className={`
+                      text-[10px] mt-0.5
+                      ${day.isSelected ? "text-white/80" : "text-[var(--color-primary)]"}
+                    `}
+                  >
+                    {formatPrice(day.availability.price)}
+                  </span>
+                  {day.availability.remainingRooms >= 1 && day.availability.remainingRooms <= 4 && (
+                    <span
+                      className={`
+                        text-[10px]
+                        ${day.isSelected ? "text-white/80" : "text-[var(--color-warning)]"}
+                      `}
+                    >
+                      空室{day.availability.remainingRooms}
+                    </span>
+                  )}
+                </>
               )}
-              {day.availability && day.availability.remainingRooms <= 2 && day.isCurrentMonth && (
-                <span
-                  className={`
-                    absolute bottom-0.5 right-0.5 w-1.5 h-1.5 rounded-full
-                    ${day.isSelected ? "bg-white" : "bg-[var(--color-warning)]"}
-                  `}
-                  title={`残り${day.availability.remainingRooms}室`}
-                />
+              {day.availability && !day.availability.isAvailable && day.isCurrentMonth && (
+                <span className="text-[10px] mt-0.5 text-[var(--color-text-muted)]">満室</span>
               )}
             </button>
           );
