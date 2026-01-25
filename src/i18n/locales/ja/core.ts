@@ -56,6 +56,13 @@ export default {
     children: "お子様",
     infants: "乳幼児",
     searchButton: "空室を検索",
+    selectDate: "日程を選択",
+  },
+  dateSelection: {
+    title: "日程を選択",
+    selectCheckIn: "チェックイン日を選択",
+    selectCheckOut: "チェックアウト日を選択",
+    confirm: "この日程で予約",
   },
   filter: {
     title: "絞り込み",

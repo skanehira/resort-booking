@@ -56,6 +56,13 @@ export default {
     children: "Children",
     infants: "Infants",
     searchButton: "Search",
+    selectDate: "Select dates",
+  },
+  dateSelection: {
+    title: "Select Dates",
+    selectCheckIn: "Select check-in date",
+    selectCheckOut: "Select check-out date",
+    confirm: "Confirm dates",
   },
   filter: {
     title: "Filters",
