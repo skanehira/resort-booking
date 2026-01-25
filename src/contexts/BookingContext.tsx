@@ -7,6 +7,7 @@ import type {
   GuestCount,
   ContactInfo,
   PaymentInfo,
+  ActivityReservation,
 } from "../types";
 
 interface BookingContextType {
@@ -16,6 +17,7 @@ interface BookingContextType {
   setPlan: (plan: Plan | null) => void;
   setDates: (checkIn: string | null, checkOut: string | null) => void;
   setGuests: (guests: GuestCount) => void;
+  setActivities: (activities: ActivityReservation[]) => void;
   setContact: (contact: ContactInfo | null) => void;
   setPayment: (payment: PaymentInfo | null) => void;
   setCouponCode: (code: string | null) => void;
@@ -30,6 +32,7 @@ const initialBookingState: BookingState = {
   checkInDate: null,
   checkOutDate: null,
   guests: { adults: 2, children: 0, infants: 0 },
+  activities: [],
   contact: null,
   payment: null,
   couponCode: null,
@@ -61,6 +64,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     setBooking((prev) => ({ ...prev, guests }));
   }, []);
 
+  const setActivities = useCallback((activities: ActivityReservation[]) => {
+    setBooking((prev) => ({ ...prev, activities }));
+  }, []);
+
   const setContact = useCallback((contact: ContactInfo | null) => {
     setBooking((prev) => ({ ...prev, contact }));
   }, []);
@@ -90,6 +97,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         setPlan,
         setDates,
         setGuests,
+        setActivities,
         setContact,
         setPayment,
         setCouponCode,

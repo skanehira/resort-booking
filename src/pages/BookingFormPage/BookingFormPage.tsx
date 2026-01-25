@@ -7,11 +7,12 @@ import { Stepper } from "../../components/ui/Stepper";
 import { BookingSummary } from "../../components/features/booking/BookingSummary";
 import { ContactForm } from "../../components/features/booking/ContactForm";
 import { PaymentForm } from "../../components/features/booking/PaymentForm";
+import { ActivitySelection } from "../../components/features/booking/ActivitySelection";
 import { useBooking } from "../../contexts/BookingContext";
-import { mockRooms, mockPlans, mockHotels } from "../../data/mock";
+import { mockRooms, mockPlans, mockHotels, mockActivities } from "../../data/mock";
 import { calculateNights } from "../../utils/date";
 import { calculateTotalPrice } from "../../utils/price";
-import type { ContactInfo, PaymentInfo } from "../../types";
+import type { ContactInfo, PaymentInfo, ActivityReservation } from "../../types";
 import {
   isValidEmail,
   isValidPhone,
@@ -26,8 +27,17 @@ export function BookingFormPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { booking, setRoom, setPlan, setHotel, setDates, setContact, setPayment, setTotalPrice } =
-    useBooking();
+  const {
+    booking,
+    setRoom,
+    setPlan,
+    setHotel,
+    setDates,
+    setActivities,
+    setContact,
+    setPayment,
+    setTotalPrice,
+  } = useBooking();
 
   const [currentStep, setCurrentStep] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -92,7 +102,12 @@ export function BookingFormPage() {
     }
   }, [searchParams, booking.room, setRoom, setPlan, setHotel, setDates, navigate]);
 
-  const steps = [t("booking.steps.input"), t("booking.steps.payment"), t("booking.steps.confirm")];
+  const steps = [
+    t("booking.steps.activity"),
+    t("booking.steps.input"),
+    t("booking.steps.payment"),
+    t("booking.steps.confirm"),
+  ];
 
   // 合計金額を計算
   const nights = useMemo(() => {
@@ -102,10 +117,16 @@ export function BookingFormPage() {
     return 1;
   }, [booking.checkInDate, booking.checkOutDate]);
 
+  // アクティビティ料金
+  const activityPrice = useMemo(() => {
+    return booking.activities.reduce((sum, res) => sum + res.activity.price * res.participants, 0);
+  }, [booking.activities]);
+
   const totalPrice = useMemo(() => {
     if (!booking.plan) return 0;
-    return calculateTotalPrice(booking.plan.basePrice, nights, booking.guests);
-  }, [booking.plan, nights, booking.guests]);
+    const accommodationPrice = calculateTotalPrice(booking.plan.basePrice, nights, booking.guests);
+    return accommodationPrice + activityPrice;
+  }, [booking.plan, nights, booking.guests, activityPrice]);
 
   // 連絡先バリデーション
   const validateContact = useCallback((): boolean => {
@@ -171,15 +192,28 @@ export function BookingFormPage() {
     return Object.keys(errors).length === 0;
   }, [paymentData, t]);
 
+  // アクティビティ変更
+  const handleActivityChange = useCallback(
+    (activities: ActivityReservation[]) => {
+      setActivities(activities);
+    },
+    [setActivities],
+  );
+
   // 次へ
   const handleNext = useCallback(() => {
     if (currentStep === 0) {
-      if (validateContact()) {
-        setCurrentStep(1);
-      }
+      // アクティビティ選択 → 連絡先入力
+      setCurrentStep(1);
     } else if (currentStep === 1) {
-      if (validatePayment()) {
+      // 連絡先入力 → 支払い
+      if (validateContact()) {
         setCurrentStep(2);
+      }
+    } else if (currentStep === 2) {
+      // 支払い → 確認
+      if (validatePayment()) {
+        setCurrentStep(3);
       }
     }
   }, [currentStep, validateContact, validatePayment]);
@@ -250,7 +284,20 @@ export function BookingFormPage() {
                   isAnimating ? "opacity-0 translate-x-4" : "opacity-100 translate-x-0"
                 }`}
               >
-                {currentStep === 0 && (
+                {currentStep === 0 && booking.checkInDate && booking.checkOutDate && (
+                  <ActivitySelection
+                    activities={mockActivities}
+                    selectedActivities={booking.activities}
+                    checkInDate={booking.checkInDate}
+                    checkOutDate={booking.checkOutDate}
+                    maxParticipants={booking.guests.adults + booking.guests.children}
+                    onChange={handleActivityChange}
+                    onNext={handleNext}
+                    onSkip={handleNext}
+                  />
+                )}
+
+                {currentStep === 1 && (
                   <ContactForm
                     contact={contactData}
                     onChange={setContactData}
@@ -258,7 +305,7 @@ export function BookingFormPage() {
                   />
                 )}
 
-                {currentStep === 1 && (
+                {currentStep === 2 && (
                   <PaymentForm
                     payment={paymentData}
                     onChange={setPaymentData}
@@ -266,7 +313,7 @@ export function BookingFormPage() {
                   />
                 )}
 
-                {currentStep === 2 && (
+                {currentStep === 3 && (
                   <div className="space-y-6">
                     <h2 className="font-medium text-lg text-[var(--color-text-primary)]">
                       {t("booking.confirmTitle")}
@@ -317,24 +364,22 @@ export function BookingFormPage() {
                 )}
               </div>
 
-              {/* ナビゲーションボタン */}
-              <div className="flex justify-between mt-8 pt-6 border-t border-[var(--color-border)]">
-                {currentStep > 0 ? (
+              {/* ナビゲーションボタン（Step0はActivitySelection内に含まれている） */}
+              {currentStep > 0 && (
+                <div className="flex justify-between mt-8 pt-6 border-t border-[var(--color-border)]">
                   <Button variant="outline" onClick={handleBack}>
                     {t("common.back")}
                   </Button>
-                ) : (
-                  <div />
-                )}
 
-                {currentStep < 2 ? (
-                  <Button onClick={handleNext}>{t("common.next")}</Button>
-                ) : (
-                  <Button onClick={handleConfirm} disabled={!agreedToTerms}>
-                    {t("booking.confirm")}
-                  </Button>
-                )}
-              </div>
+                  {currentStep < 3 ? (
+                    <Button onClick={handleNext}>{t("common.next")}</Button>
+                  ) : (
+                    <Button onClick={handleConfirm} disabled={!agreedToTerms}>
+                      {t("booking.confirm")}
+                    </Button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 

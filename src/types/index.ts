@@ -103,6 +103,33 @@ export interface Plan {
 }
 
 // =====================================
+// Activity
+// =====================================
+export type ActivityCategory = "experience" | "tour";
+
+export interface Activity {
+  id: string;
+  hotelId: string | null; // 対象施設（nullなら全施設共通）
+  name: string;
+  nameEn: string;
+  category: ActivityCategory;
+  description: string;
+  descriptionEn: string;
+  duration: number; // 所要時間（分）
+  price: number; // 1人あたり料金
+  maxParticipants: number; // 最大参加人数
+  imageUrl: string;
+  availableTimes: string[]; // 利用可能時間帯 ["09:00", "14:00"]
+}
+
+export interface ActivityReservation {
+  activity: Activity;
+  date: string; // 実施日（YYYY-MM-DD）
+  time: string; // 開始時間（HH:MM）
+  participants: number; // 参加人数
+}
+
+// =====================================
 // Booking
 // =====================================
 export interface ContactInfo {
@@ -138,6 +165,7 @@ export interface BookingState {
   checkInDate: string | null;
   checkOutDate: string | null;
   guests: GuestCount;
+  activities: ActivityReservation[];
   contact: ContactInfo | null;
   payment: PaymentInfo | null;
   couponCode: string | null;
