@@ -98,7 +98,7 @@ export function FilterModal({ isOpen, onClose }: FilterModalProps) {
   if (!isOpen) return null;
 
   const modalContent = (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-[var(--z-modal)] flex items-end sm:items-center justify-center sm:p-8">
       {/* Overlay */}
       <div
         className="absolute inset-0 bg-black/50 transition-opacity"
