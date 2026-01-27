@@ -66,8 +66,9 @@ export function SearchForm() {
     [filters.hotelId],
   );
 
-  // 施設に基づいた空室情報を取得
-  const availability = useAvailabilityByDate(filters.hotelId);
+  // 施設に基づいた空室情報を取得（施設選択時のみ表示）
+  const rawAvailability = useAvailabilityByDate(filters.hotelId);
+  const availability = filters.hotelId ? rawAvailability : undefined;
 
   const guestSummary = useMemo(
     () =>
