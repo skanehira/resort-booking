@@ -185,6 +185,7 @@ export function Calendar({
       {/* ヘッダー */}
       <div className="flex items-center justify-between mb-4">
         <button
+          type="button"
           onClick={goToPrevMonth}
           disabled={!canGoPrev}
           className="p-2 rounded-full hover:bg-[var(--color-bg-cream)] disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
@@ -201,6 +202,7 @@ export function Calendar({
         </button>
         <h3 className="font-medium text-[var(--color-text-primary)]">{monthYearLabel}</h3>
         <button
+          type="button"
           onClick={goToNextMonth}
           className="p-2 rounded-full hover:bg-[var(--color-bg-cream)] transition-colors"
           aria-label="次月"
@@ -238,6 +240,7 @@ export function Calendar({
 
           return (
             <button
+              type="button"
               key={day.dateStr}
               onClick={() => !day.isDisabled && onDateSelect(day.dateStr)}
               disabled={day.isDisabled}
